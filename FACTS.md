@@ -52,6 +52,10 @@ to 3.
 jq '.regimes_over_time, .policy_changes' results/measurement.json
 ```
 
+What the file says is when the window changed, not why. avadhi reports a change in
+the catalog, not a CISA announcement, and the two are not the same thing: an
+announcement could have come months before the entries show it.
+
 The noise rule matters: 2021-12 was dominated by 182-day entries and 2022-01 by
 181-day entries. Without the smoothing that pair would read as a policy change that
 never happened.
