@@ -173,6 +173,20 @@ python3 data/make-extract.py
 python3 avadhi.py report --snapshot data/kev-2026-only.json
 ```
 
+## Asset stamps
+
+Every script and stylesheet the page loads carries the first eight characters of its
+own sha256 in the URL, written by `tools/stamp.py`. GitHub Pages caches by URL, and on
+2026-12-28 the edge served a fixed index.html alongside a cached old app.js, so a
+mixed-file test kept reproducing a bug that was already gone. A content hash in the
+URL makes a new file a new fetch. CI runs `python3 tools/stamp.py --check` so a
+forgotten stamp fails the build instead of hiding.
+
+```
+python3 tools/stamp.py
+python3 tools/stamp.py --check
+```
+
 ## Your own catalog
 
 The page takes a KEV-format JSON file by drop or paste and computes the same figures
