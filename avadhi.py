@@ -267,7 +267,10 @@ def build_report(path, as_of=None):
 
 def report_hash(report):
     """A hash over the figures, so a replay can prove it recomputed them."""
-    body = {k: v for k, v in report.items() if k != "report_sha256"}
+    # The hash covers the figures only: the measurement block records how they
+    # were produced, so including it would make a replay of the same data
+    # disagree with the stored report. CI caught exactly that.
+    body = {k: v for k, v in report.items() if k not in ("report_sha256", "measurement")}
     canon = json.dumps(body, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
     return hashlib.sha256(canon).hexdigest()
 

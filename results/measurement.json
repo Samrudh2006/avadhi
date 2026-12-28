@@ -824,9 +824,9 @@
     "2025": 245,
     "2026": 383
   },
-  "report_sha256": "d523014be94f242f85b87eaa601618c33def8098d5512e1e86f68faf63e4c501",
+  "report_sha256": "a4dff9b5d58731159cf99e1f682dc622784630b07ebf3a6e78c61198325891d7",
   "measurement": {
-    "generated": "2026-12-28T03:33:28Z",
+    "generated": "2026-12-28T03:41:01Z",
     "determinism": {
       "runs": 2,
       "first_hash": "a4dff9b5d58731159cf99e1f682dc622784630b07ebf3a6e78c61198325891d7",
@@ -877,7 +877,7 @@
       "checks_passed": 8,
       "checks_total": 8
     },
-    "elapsed_s": 0.14,
+    "elapsed_s": 0.09,
     "entries_scanned": 1867
   }
 }
