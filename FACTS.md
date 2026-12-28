@@ -64,6 +64,16 @@ never happened.
 jq '.monthly[] | select(.month >= "2021-11" and .month <= "2022-04")' results/measurement.json
 ```
 
+## Since the three-day regime began
+
+From 2026-06-01, the month the three-day window became dominant: 260 entries, 204
+at 3 days, 56 at 14 days, none at 21. So the current window is either 3 or 14 days,
+never 21, and three days is the majority rather than the rule for every entry.
+
+```
+jq '.since_regime' results/measurement.json
+```
+
 ## Deadlines
 
 As of 2026-12-28: 1861 deadlines passed, 6 ahead, the next on 2026-12-30. The
@@ -87,13 +97,37 @@ By year added: 2021 84, 2022 132, 2023 44, 2024 44, 2025 32, 2026 30.
 ## Vendors
 
 312 vendors in the catalog, 29 with ten or more entries. Microsoft 396, Cisco 106,
-Apple 99, Adobe 84, Google 78, Oracle 46. Microsoft, Apple, Adobe, Google, Oracle
-and Apache all carry a median window of 21 days; Cisco's is 17.5 because it has a
-mix of the 14-day and 21-day entries.
+Apple 99, Adobe 84, Google 78, Oracle 46. Overall medians are mostly 21 days and say
+little, because they average four years of policy together.
+
+The window that matters now is the one since 2026-06. Of the 29 vendors with ten or
+more entries, 21 added something after that date and 8 added nothing:
+
+| vendor | entries since 2026-06 | at 3 days | share |
+| --- | --- | --- | --- |
+| Microsoft | 19 | 14 | 73.7% |
+| Cisco | 16 | 13 | 81.3% |
+| Mitel | 13 | 12 | 92.3% |
+| Linux | 8 | 8 | 100% |
+| Fortinet | 8 | 7 | 87.5% |
+| Google | 7 | 1 | 14.3% |
+| Apple | 6 | 4 | 66.7% |
+| Oracle | 4 | 4 | 100% |
+
+Of those 21 vendors, exactly one added something since June and got no three-day
+window at all: SolarWinds. The other 8 of the 29 added nothing in that period.
+Google is the clearest case of a large vendor still receiving 14 days: 6 of its 7
+entries since June carry the longer window.
+
+Every figure above comes from `results/measurement.json`, whose vendor list is
+limited to vendors with ten or more entries. A count over the remaining 283 vendors
+would not be traceable to that file, so it is not stated.
 
 ```
 python3 avadhi.py vendors --min-entries 10
-jq '.vendors[0:8], .vendors_total' results/measurement.json
+jq '[.vendors[] | select(.since_regime > 0)] | length' results/measurement.json
+jq '[.vendors[] | select(.since_regime > 0 and .since_three_day == 0)]' results/measurement.json
+jq '.vendors[] | select(.vendor == "Google")' results/measurement.json
 ```
 
 ## Determinism and replay

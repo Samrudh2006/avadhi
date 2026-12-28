@@ -40,6 +40,25 @@
       ". " + m.vendors_total + " vendors, " + m.vendors.length + " with at least ten entries.";
   }
 
+  function renderRegimeStrip(m) {
+    var runs = m.regimes_over_time.slice().sort(function (a, b) {
+      return a.from_month < b.from_month ? -1 : 1; // oldest first reads as a sequence
+    });
+    var latest = runs.reduce(function (acc, r) { return r.to_month > acc ? r.to_month : acc; }, "");
+    var chips = runs.map(function (r) {
+      var current = r.to_month === latest;
+      return '<div class="chip' + (current ? " chip-now" : "") + '">' +
+        '<div class="chip-days">' + r.days + " days</div>" +
+        '<div class="chip-entries">' + r.entries.toLocaleString() + " entries</div>" +
+        '<div class="chip-when">' + esc(r.from_month) + " to " + esc(r.to_month) + "</div>" +
+        (current ? '<div class="chip-tag">current</div>' : "") +
+        "</div>";
+    }).join("");
+    document.getElementById("regime-strip").innerHTML =
+      '<p class="strip-cap">The headline is a sequence, not a single rule. Each window, with the entries behind it:</p>' +
+      '<div class="chips">' + chips + "</div>";
+  }
+
   function renderMechanisms(m) {
     document.getElementById("mech-snapshot").innerHTML =
       "<p class='mech-eq'><code>" + esc(m.snapshot.sha256.slice(0, 24)) + "…</code></p>" +
@@ -97,15 +116,25 @@
   }
 
   function renderVendors(m) {
-    var rows = m.vendors.slice(0, 14).map(function (v) {
+    var sorted = m.vendors.slice().sort(function (a, b) {
+      if (b.since_three_day !== a.since_three_day) return b.since_three_day - a.since_three_day;
+      return b.entries - a.entries;
+    });
+    var rows = sorted.slice(0, 16).map(function (v) {
+      var share = v.since_share_three_day === null ? "-" : (v.since_share_three_day * 100).toFixed(1) + "%";
       return "<tr><td class='id'>" + esc(v.vendor) + "</td><td class='num'>" + v.entries + "</td><td class='num'>" +
-        v.median_window + "</td><td class='num'>" + v.ransomware + "</td><td>" + esc(v.first_added.slice(0, 7)) +
-        " to " + esc(v.last_added.slice(0, 7)) + "</td></tr>";
+        v.median_window + "</td><td class='num'>" + v.since_regime + "</td><td class='num'>" + v.since_three_day +
+        "</td><td class='num'>" + share + "</td></tr>";
     }).join("");
+    var none = m.vendors.filter(function (v) { return v.since_regime > 0 && v.since_three_day === 0; }).length;
+    var quiet = m.vendors.filter(function (v) { return v.since_regime === 0; }).length;
     document.getElementById("vendor-table").innerHTML =
-      "<tr><th>Vendor</th><th class='num'>Entries</th><th class='num'>Median window</th><th class='num'>Ransomware</th><th>In the catalog</th></tr>" +
-      rows + "<tr><td colspan='5' class='mech-note'>Showing the 14 largest of " + m.vendors.length +
-      " vendors with ten or more entries, out of " + m.vendors_total + " in the catalog.</td></tr>";
+      "<tr><th>Vendor</th><th class='num'>Entries</th><th class='num'>Median window</th><th class='num'>Since " +
+      esc(m.since_regime.from.slice(0, 7)) + "</th><th class='num'>Of those, 3 days</th><th class='num'>3-day share</th></tr>" +
+      rows + "<tr><td colspan='6' class='mech-note'>Sorted by three-day entries since " + esc(m.since_regime.from.slice(0, 7)) +
+      ". " + none + " of the " + m.vendors.length + " vendors with ten or more entries added something since then and got no " +
+      "three-day window at all; " + quiet + " added nothing in that period. Out of " + m.vendors_total +
+      " vendors in the catalog.</td></tr>";
   }
 
   function renderRansomware(m) {
@@ -136,6 +165,7 @@
   getJSON("results/measurement.json")
     .then(function (m) {
       renderStats(m);
+      renderRegimeStrip(m);
       renderMechanisms(m);
       renderWindows(m);
       renderRegimes(m);

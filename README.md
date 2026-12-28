@@ -21,6 +21,10 @@ no account.
   sha256, its byte size and the catalog version, and `avadhi replay` rebuilds the
   whole report from that file with no network and compares the hash. A number here
   can be checked instead of believed.
+- **The vendor question is asked of the current window, not the average.** A median
+  over four years of policy hides the change; the table reports each vendor's
+  entries since June 2026 and how many of those got three days, which is where the
+  differences actually are.
 - **The regimes are dated, and noise is absorbed.** A month whose dominant window
   differs from both neighbours is treated as noise, so only a move that stuck is
   reported as a change. That is how 182-day and 181-day entries in 2021 do not turn
@@ -86,6 +90,9 @@ sha256 `a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b`):
 - 366 entries (19.6%) are flagged as used in ransomware campaigns, and their median
   window is 21 days, the same as everything else
 - 312 vendors; 29 have ten or more entries, and Microsoft alone has 396
+- since the three-day regime began in June 2026: 260 entries, 204 at 3 days and 56 at
+  14, none at 21; of the 21 large vendors active in that period only SolarWinds got
+  no three-day window, and Google took 14 days on 6 of its 7
 - the report built twice produces the same hash; the MISP export carries 53
   attributes and passes 8 of 8 read-back checks
 

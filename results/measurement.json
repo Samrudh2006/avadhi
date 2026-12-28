@@ -561,6 +561,17 @@
       "entries": 260
     }
   ],
+  "since_regime": {
+    "from": "2026-06-01",
+    "entries": 260,
+    "by_days": {
+      "3": 204,
+      "14": 56
+    },
+    "three_day": 204,
+    "fourteen_day": 56,
+    "twenty_one_day": 0
+  },
   "vendors": [
     {
       "vendor": "Microsoft",
@@ -568,7 +579,10 @@
       "median_window": 21.0,
       "ransomware": 118,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 19,
+      "since_three_day": 14,
+      "since_share_three_day": 0.736842
     },
     {
       "vendor": "Cisco",
@@ -576,7 +590,10 @@
       "median_window": 17.5,
       "ransomware": 7,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 16,
+      "since_three_day": 13,
+      "since_share_three_day": 0.8125
     },
     {
       "vendor": "Apple",
@@ -584,7 +601,10 @@
       "median_window": 21,
       "ransomware": 0,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-22"
+      "last_added": "2026-12-22",
+      "since_regime": 6,
+      "since_three_day": 4,
+      "since_share_three_day": 0.666667
     },
     {
       "vendor": "Adobe",
@@ -592,7 +612,10 @@
       "median_window": 21.0,
       "ransomware": 11,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 5,
+      "since_three_day": 3,
+      "since_share_three_day": 0.6
     },
     {
       "vendor": "Google",
@@ -600,7 +623,10 @@
       "median_window": 21.0,
       "ransomware": 0,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 7,
+      "since_three_day": 1,
+      "since_share_three_day": 0.142857
     },
     {
       "vendor": "Oracle",
@@ -608,7 +634,10 @@
       "median_window": 21.0,
       "ransomware": 13,
       "first_added": "2021-11-03",
-      "last_added": "2026-08-24"
+      "last_added": "2026-08-24",
+      "since_regime": 4,
+      "since_three_day": 4,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Apache",
@@ -616,7 +645,10 @@
       "median_window": 21,
       "ransomware": 8,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 6,
+      "since_three_day": 6,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Ivanti",
@@ -624,7 +656,10 @@
       "median_window": 21.0,
       "ransomware": 12,
       "first_added": "2021-11-03",
-      "last_added": "2026-10-30"
+      "last_added": "2026-10-30",
+      "since_regime": 4,
+      "since_three_day": 3,
+      "since_share_three_day": 0.75
     },
     {
       "vendor": "Fortinet",
@@ -632,7 +667,10 @@
       "median_window": 17.5,
       "ransomware": 14,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 8,
+      "since_three_day": 7,
+      "since_share_three_day": 0.875
     },
     {
       "vendor": "Linux",
@@ -640,7 +678,10 @@
       "median_window": 21,
       "ransomware": 2,
       "first_added": "2021-12-10",
-      "last_added": "2026-12-09"
+      "last_added": "2026-12-09",
+      "since_regime": 8,
+      "since_three_day": 8,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Citrix",
@@ -648,7 +689,10 @@
       "median_window": 21,
       "ransomware": 7,
       "first_added": "2021-11-03",
-      "last_added": "2026-10-04"
+      "last_added": "2026-10-04",
+      "since_regime": 5,
+      "since_three_day": 5,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "D-Link",
@@ -656,7 +700,10 @@
       "median_window": 21.0,
       "ransomware": 2,
       "first_added": "2021-11-03",
-      "last_added": "2026-04-24"
+      "last_added": "2026-04-24",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "VMware",
@@ -664,7 +711,10 @@
       "median_window": 21.0,
       "ransomware": 10,
       "first_added": "2021-11-03",
-      "last_added": "2025-03-04"
+      "last_added": "2025-03-04",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "Mitel",
@@ -672,7 +722,10 @@
       "median_window": 3.0,
       "ransomware": 5,
       "first_added": "2022-03-25",
-      "last_added": "2026-12-18"
+      "last_added": "2026-12-18",
+      "since_regime": 13,
+      "since_three_day": 12,
+      "since_share_three_day": 0.923077
     },
     {
       "vendor": "SonicWall",
@@ -680,7 +733,10 @@
       "median_window": 14.0,
       "ransomware": 13,
       "first_added": "2021-11-03",
-      "last_added": "2026-11-06"
+      "last_added": "2026-11-06",
+      "since_regime": 5,
+      "since_three_day": 4,
+      "since_share_three_day": 0.8
     },
     {
       "vendor": "Synacor",
@@ -688,7 +744,10 @@
       "median_window": 21,
       "ransomware": 6,
       "first_added": "2022-01-10",
-      "last_added": "2026-08-21"
+      "last_added": "2026-08-21",
+      "since_regime": 1,
+      "since_three_day": 1,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Android",
@@ -696,7 +755,10 @@
       "median_window": 21,
       "ransomware": 0,
       "first_added": "2021-11-03",
-      "last_added": "2026-06-02"
+      "last_added": "2026-06-02",
+      "since_regime": 1,
+      "since_three_day": 1,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Palo Alto Networks",
@@ -704,7 +766,10 @@
       "median_window": 21,
       "ransomware": 6,
       "first_added": "2022-01-10",
-      "last_added": "2026-12-10"
+      "last_added": "2026-12-10",
+      "since_regime": 2,
+      "since_three_day": 1,
+      "since_share_three_day": 0.5
     },
     {
       "vendor": "SAP",
@@ -712,7 +777,10 @@
       "median_window": 21.0,
       "ransomware": 3,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 2,
+      "since_three_day": 2,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Samsung",
@@ -720,7 +788,10 @@
       "median_window": 21,
       "ransomware": 0,
       "first_added": "2022-11-08",
-      "last_added": "2026-04-24"
+      "last_added": "2026-04-24",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "Atlassian",
@@ -728,7 +799,10 @@
       "median_window": 21.0,
       "ransomware": 8,
       "first_added": "2021-11-03",
-      "last_added": "2026-10-15"
+      "last_added": "2026-10-15",
+      "since_regime": 1,
+      "since_three_day": 1,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Zyxel",
@@ -736,7 +810,10 @@
       "median_window": 21.0,
       "ransomware": 2,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 2,
+      "since_three_day": 2,
+      "since_share_three_day": 1.0
     },
     {
       "vendor": "Mozilla",
@@ -744,7 +821,10 @@
       "median_window": 21,
       "ransomware": 1,
       "first_added": "2021-11-03",
-      "last_added": "2025-10-06"
+      "last_added": "2025-10-06",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "Qualcomm",
@@ -752,7 +832,10 @@
       "median_window": 21.0,
       "ransomware": 0,
       "first_added": "2021-11-03",
-      "last_added": "2026-03-03"
+      "last_added": "2026-03-03",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "Trend Micro",
@@ -760,7 +843,10 @@
       "median_window": 21.0,
       "ransomware": 0,
       "first_added": "2021-11-03",
-      "last_added": "2026-05-21"
+      "last_added": "2026-05-21",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "F5",
@@ -768,7 +854,10 @@
       "median_window": 14,
       "ransomware": 4,
       "first_added": "2021-11-03",
-      "last_added": "2026-12-16"
+      "last_added": "2026-12-16",
+      "since_regime": 4,
+      "since_three_day": 3,
+      "since_share_three_day": 0.75
     },
     {
       "vendor": "QNAP",
@@ -776,7 +865,10 @@
       "median_window": 21,
       "ransomware": 9,
       "first_added": "2022-03-31",
-      "last_added": "2023-12-21"
+      "last_added": "2023-12-21",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "Roundcube",
@@ -784,7 +876,10 @@
       "median_window": 21,
       "ransomware": 0,
       "first_added": "2021-11-03",
-      "last_added": "2026-02-20"
+      "last_added": "2026-02-20",
+      "since_regime": 0,
+      "since_three_day": 0,
+      "since_share_three_day": null
     },
     {
       "vendor": "SolarWinds",
@@ -792,7 +887,10 @@
       "median_window": 14,
       "ransomware": 2,
       "first_added": "2021-11-03",
-      "last_added": "2026-06-05"
+      "last_added": "2026-06-05",
+      "since_regime": 1,
+      "since_three_day": 0,
+      "since_share_three_day": 0.0
     }
   ],
   "vendors_total": 312,
@@ -824,13 +922,13 @@
     "2025": 245,
     "2026": 383
   },
-  "report_sha256": "1d5f2995a5e3162b5d66bb6918e8c30d7f584a841ccccc69e635e1ac2787d98c",
+  "report_sha256": "4cfa7596f4b0a5078171ae2b1596f8bbac7248a6e4f2b56c09fedbcc9d8ad668",
   "measurement": {
-    "generated": "2026-12-28T06:06:13Z",
+    "generated": "2026-12-28T09:27:56Z",
     "determinism": {
       "runs": 2,
-      "first_hash": "1d5f2995a5e3162b5d66bb6918e8c30d7f584a841ccccc69e635e1ac2787d98c",
-      "second_hash": "1d5f2995a5e3162b5d66bb6918e8c30d7f584a841ccccc69e635e1ac2787d98c",
+      "first_hash": "4cfa7596f4b0a5078171ae2b1596f8bbac7248a6e4f2b56c09fedbcc9d8ad668",
+      "second_hash": "4cfa7596f4b0a5078171ae2b1596f8bbac7248a6e4f2b56c09fedbcc9d8ad668",
       "identical": true
     },
     "misp": {
@@ -877,7 +975,7 @@
       "checks_passed": 8,
       "checks_total": 8
     },
-    "elapsed_s": 0.3,
+    "elapsed_s": 0.12,
     "entries_scanned": 1867
   }
 }

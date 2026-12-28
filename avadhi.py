@@ -120,6 +120,28 @@ def regimes(rows, min_entries=100):
     return sorted(out, key=lambda x: -x["entries"])
 
 
+# The month the three-day window became the dominant one, which the regime runs
+# in this same report show. Kept as a constant so the vendor column and the
+# regime table cannot drift apart.
+CURRENT_REGIME_FROM = dt.date(2026, 6, 1)
+
+
+def since_current_regime(rows):
+    """What the window looks like once the three-day regime took over."""
+    recent = [r for r in rows if r["added"] >= CURRENT_REGIME_FROM]
+    counts = {}
+    for r in recent:
+        counts[r["window_days"]] = counts.get(r["window_days"], 0) + 1
+    return {
+        "from": CURRENT_REGIME_FROM.isoformat(),
+        "entries": len(recent),
+        "by_days": dict(sorted(counts.items())),
+        "three_day": counts.get(3, 0),
+        "fourteen_day": counts.get(14, 0),
+        "twenty_one_day": counts.get(21, 0),
+    }
+
+
 def vendor_stats(rows, min_entries=10):
     by_vendor = {}
     for r in rows:
@@ -128,6 +150,8 @@ def vendor_stats(rows, min_entries=10):
     for vendor, items in by_vendor.items():
         if len(items) < min_entries:
             continue
+        recent = [i for i in items if i["added"] >= CURRENT_REGIME_FROM]
+        three = sum(1 for i in recent if i["window_days"] == 3)
         out.append({
             "vendor": vendor,
             "entries": len(items),
@@ -135,6 +159,9 @@ def vendor_stats(rows, min_entries=10):
             "ransomware": sum(1 for i in items if i["ransomware"]),
             "first_added": min(i["added"] for i in items).isoformat(),
             "last_added": max(i["added"] for i in items).isoformat(),
+            "since_regime": len(recent),
+            "since_three_day": three,
+            "since_share_three_day": round(three / len(recent), 6) if recent else None,
         })
     return sorted(out, key=lambda x: (-x["entries"], x["vendor"]))
 
@@ -258,6 +285,7 @@ def build_report(path, as_of=None):
         "monthly": monthly_regime(rows),
         "regimes_over_time": regime_runs(monthly_regime(rows)),
         "policy_changes": policy_changes(regime_runs(monthly_regime(rows))),
+        "since_regime": since_current_regime(rows),
         "vendors": vendor_stats(rows),
         "vendors_total": len({r["vendor"] for r in rows}),
         "ransomware": ransomware_split(rows),
