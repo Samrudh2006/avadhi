@@ -8,173 +8,205 @@
 <meta property="og:title" content="avadhi - the KEV catalog as a record of deadlines">
 <meta property="og:description" content="Twenty-one days was the rule. In 2026 it became fourteen, then three.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css?v=52fa1bf6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0b0d'/%3E%3Ccircle cx='16' cy='17' r='9' stroke='%23a78bfa' stroke-width='2.4' fill='none'/%3E%3Cpath d='M16 11 v6 l4 3' stroke='%23a78bfa' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=99b5d1ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23f7f4ee'/%3E%3Ccircle cx='16' cy='17' r='9' stroke='%2316150f' stroke-width='2' fill='none'/%3E%3Cpath d='M16 11 v6 l4 3' stroke='%23c98a00' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="top">
-    <div class="wordmark">avadhi<span>.</span></div>
-    <div class="tagline">the KEV catalog read as deadlines</div>
-    <nav class="top-links">
+<div class="page">
+
+  <aside class="rail">
+    <a class="mark" href="./">avadhi</a>
+    <p class="rail-tag">the KEV catalog read as deadlines</p>
+    <nav class="rail-nav">
       <a href="FACTS.md">facts</a>
       <a href="README.md">readme</a>
       <a href="https://github.com/Samrudh2006/avadhi">github</a>
     </nav>
-  </header>
+    <ol class="contents">
+      <li><a href="#window"><span>01</span>The window</a></li>
+      <li><a href="#different"><span>02</span>What is different</a></li>
+      <li><a href="#engines"><span>03</span>A second engine</a></li>
+      <li><a href="#input"><span>04</span>A second input</a></li>
+      <li><a href="#own"><span>05</span>Your own catalog</a></li>
+      <li><a href="#measured"><span>06</span>Measured</a></li>
+      <li><a href="#entries"><span>07</span>Entry by entry</a></li>
+      <li><a href="#moved"><span>08</span>Where it moved</a></li>
+      <li><a href="#vendors"><span>09</span>Who gets the time</a></li>
+      <li><a href="#ransom"><span>10</span>Ransomware</a></li>
+      <li><a href="#interop"><span>11</span>Interop</a></li>
+      <li><a href="#run"><span>12</span>Run it</a></li>
+    </ol>
+  </aside>
 
-  <h1>Twenty-one days was the rule. Then fourteen. Then three.</h1>
+  <main>
 
-  <p class="lede">
-    The Known Exploited Vulnerabilities catalog is read as a list: these CVEs are being exploited, patch them.
-    <strong>avadhi</strong> reads the same file as a record of deadlines. Every entry carries the day it was added and
-    the day it is due, so the gap between them is the window CISA granted, and 1867 entries become a dated history of
-    that window: six months when the catalog started, twenty-one days for four years, fourteen days for a quarter, and
-    three days since June 2026.
-  </p>
-
-  <p class="cta"><a class="cta-btn" href="workspace.html?run=pinned">Use now</a>
-    <span class="cta-note">opens the workspace with the pinned catalog already computed, in your browser</span></p>
-
-  <div class="regime-strip" id="regime-strip"></div>
-
-  <section>
-    <h2>What is different</h2>
-    <p class="stage">Four mechanisms, each doing one thing</p>
-    <div class="mech-grid">
-      <article class="mech">
-        <div class="mech-name">Pinned snapshot</div>
-        <p class="mech-line">a number here names the bytes it came from, so it can be checked instead of believed.</p>
-        <div class="mech-proof" id="mech-snapshot"></div>
-      </article>
-      <article class="mech">
-        <div class="mech-name">Window, not list</div>
-        <p class="mech-line">the gap between the day it was added and the day it is due is the only number this tool is about.</p>
-        <div class="mech-proof" id="mech-window"></div>
-      </article>
-      <article class="mech">
-        <div class="mech-name">Dated regimes</div>
-        <p class="mech-line">a policy change is a month where the dominant window moves, and it can be read off the file.</p>
-        <div class="mech-proof" id="mech-regimes"></div>
-      </article>
-      <article class="mech">
-        <div class="mech-name">Offline replay</div>
-        <p class="mech-line">every figure recomputes from the saved file with no network, and says whether it still agrees.</p>
-        <div class="mech-proof" id="mech-replay"></div>
-      </article>
-    </div>
-    <p class="mech-foot">Every figure above is read from a file in <code>results/</code>.</p>
-  </section>
-
-  <section>
-    <h2>Same numbers from a second engine</h2>
-    <p class="sub">
-      The figures above are computed twice: once by <code>avadhi.py</code> when the report was built, and once by the
-      code in this page, from the same catalog, when you loaded it. Both write their figures as integers, hash the
-      canonical form, and the two hashes are printed below whether they agree or not.
-    </p>
-    <div class="panel" id="proof-a" style="padding:14px 16px">running the browser engine…</div>
-  </section>
-
-  <section>
-    <h2>A second input, computed the same way</h2>
-    <p class="sub">
-      The same engine, run on a different catalog, to show the numbers are computed rather than stored. The second
-      input is a real file in the repo: <code>data/kev-2026-only.json</code>, cut from the pinned catalog by
-      <code>data/make-extract.py</code>, which keeps every entry whose date added falls in 2026 (383 of them) and drops
-      the rest, changing nothing else. Open the file and count them.
-    </p>
-    <div class="panel" style="padding:14px 16px">
-      <button class="btn" id="run-extract">run the engine on the 2026-only extract</button>
-      <div id="proof-b" style="margin-top:12px"></div>
-    </div>
-  </section>
-
-  <section id="own-catalog">
-    <h2>Use your own catalog</h2>
-    <p class="sub">
-      Drop a KEV-format JSON file here, or paste one, and the same engine runs on it in your browser. Nothing is
-      uploaded: the file is read with the FileReader API and never leaves this page.
-    </p>
-    <div class="panel" style="padding:14px 16px">
-      <div class="drop" id="drop">
-        <input type="file" id="file" accept=".json,application/json" />
-        <p class="drop-note">or paste the file's contents:</p>
-        <textarea id="paste" rows="4" spellcheck="false" placeholder='{"catalogVersion": "...", "vulnerabilities": [{"cveID": "...", "vendorProject": "...", "dateAdded": "2026-01-05", "dueDate": "2026-01-26"}, ...]}'></textarea>
-        <div class="row">
-          <button class="btn" id="compute">compute</button>
-          <button class="btn btn-quiet" id="use-extract">load the 2026-only extract instead</button>
-        </div>
-      </div>
-      <div id="own-result" style="margin-top:14px"></div>
-      <p class="mech-note">
-        The CISA feed itself cannot be fetched from a browser: it is served without an
-        <code>Access-Control-Allow-Origin</code> header, so a page that tried would fail silently for you. Download it
-        yourself with <code>curl -O https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json</code>
-        and drop the file here, or use the extract above.
+    <section class="hero" id="window">
+      <p class="kicker">CISA known exploited vulnerabilities &middot; catalog 2026.12.23 &middot; 1867 entries</p>
+      <h1>Twenty-one days was the rule. Then fourteen. Then three.</h1>
+      <p class="standfirst">
+        Three days is the window for the 204 entries added since 1 June 2026, not the catalog's rule.
+        Across all 1867 entries the dominant window is still 21 days, and the 238 entries from before March 2022
+        are on 181.
       </p>
-    </div>
-  </section>
+      <p class="lede">
+        The Known Exploited Vulnerabilities catalog is read as a list: these CVEs are being exploited, patch them.
+        <strong>avadhi</strong> reads the same file as a record of deadlines. Every entry carries the day it was added and
+        the day it is due, so the gap between them is the window CISA granted, and 1867 entries become a dated history of
+        that window: six months when the catalog started, twenty-one days for four years, fourteen days for a quarter, and
+        three days since June 2026.
+      </p>
 
-  <section>
-    <h2>Measured</h2>
-    <p class="sub">
-      The catalog as published on 23 December 2026, pinned by sha256. Every figure below is written by
-      <code>measure.py</code> into <code>results/measurement.json</code> and rendered from it.
-    </p>
-    <div class="stats" id="stats"></div>
-    <div class="method" id="method"></div>
-  </section>
+      <div class="regime-strip" id="regime-strip"></div>
 
-  <section>
-    <h2>The window, entry by entry</h2>
-    <p class="sub">Due date minus the day it was added, for all 1867 entries. The three-day and 181-day clusters are policy, not noise.</p>
-    <div class="bars" id="windows"></div>
-  </section>
+      <p class="cta">
+        <a class="cta-btn" href="workspace.html?run=pinned">Use now</a>
+        <span class="cta-note">opens the workspace with the pinned catalog already computed, in your browser</span>
+      </p>
+    </section>
 
-  <section>
-    <h2>Where the window moved</h2>
-    <p class="sub">
-      The dominant window in each month of additions, collapsed into runs. A single month that differs from both
-      neighbours is treated as noise and absorbed, so only a move that stuck is called a change.
-    </p>
-    <div class="panel" style="padding:6px 6px 2px">
-      <table class="findings-table" id="regimes-table"></table>
-    </div>
-  </section>
+    <section id="different">
+      <div class="sec-head"><span class="sec-n">02</span><h2>What is different</h2></div>
+      <p class="sub">Four mechanisms, each doing one thing. The name is the mechanism, the line under it is the
+        consequence, the box below is the artefact that proves it.</p>
 
-  <section>
-    <h2>Who gets the time</h2>
-    <p class="sub">Vendors with at least ten entries, by median window. The window is mostly the same across vendors, which is the point: the deadline is the calendar, not the vendor.</p>
-    <div class="panel" style="padding:6px 6px 2px">
-      <table class="findings-table" id="vendor-table"></table>
-    </div>
-  </section>
+      <ol class="ledger">
+        <li class="mech">
+          <div class="mech-n">01</div>
+          <div class="mech-body">
+            <div class="mech-name">Pinned snapshot</div>
+            <p class="mech-line">a number here names the bytes it came from, so it can be checked instead of believed.</p>
+            <div class="mech-proof" id="mech-snapshot"></div>
+          </div>
+        </li>
+        <li class="mech">
+          <div class="mech-n">02</div>
+          <div class="mech-body">
+            <div class="mech-name">Window, not list</div>
+            <p class="mech-line">the gap between the day it was added and the day it is due is the only number this tool is about.</p>
+            <div class="mech-proof" id="mech-window"></div>
+          </div>
+        </li>
+        <li class="mech">
+          <div class="mech-n">03</div>
+          <div class="mech-body">
+            <div class="mech-name">Dated regimes</div>
+            <p class="mech-line">a policy change is a month where the dominant window moves, and it can be read off the file.</p>
+            <div class="mech-proof" id="mech-regimes"></div>
+          </div>
+        </li>
+        <li class="mech">
+          <div class="mech-n">04</div>
+          <div class="mech-body">
+            <div class="mech-name">Offline replay</div>
+            <p class="mech-line">every figure recomputes from the saved file with no network, and says whether it still agrees.</p>
+            <div class="mech-proof" id="mech-replay"></div>
+          </div>
+        </li>
+      </ol>
+      <p class="mech-foot">Every figure above is read from a file in <code>results/</code>.</p>
+    </section>
 
-  <section>
-    <h2>Ransomware entries</h2>
-    <p class="sub">The catalog flags entries used in known ransomware campaigns. They are not given a shorter window.</p>
-    <div class="panel" style="padding:14px 16px">
-      <div id="ransomware"></div>
-    </div>
-  </section>
+    <section id="engines">
+      <div class="sec-head"><span class="sec-n">03</span><h2>Same numbers from a second engine</h2></div>
+      <p class="sub">
+        The figures above are computed twice: once by <code>avadhi.py</code> when the report was built, and once by the
+        code in this page, from the same catalog, when you loaded it. Both write their figures as integers, hash the
+        canonical form, and the two hashes are printed below whether they agree or not.
+      </p>
+      <div class="plate" id="proof-a">running the browser engine…</div>
+    </section>
 
-  <section>
-    <h2>Interop</h2>
-    <p class="sub">
-      The report exports to a MISP event, one vulnerability attribute per CVE with its window in the comment, and the
-      export is parsed back before it is counted. Sigma is not claimed: a catalog of deadlines produces no log line for
-      a rule to match.
-    </p>
-    <div class="panel" style="padding:6px 6px 2px">
-      <table class="findings-table" id="misp-table"></table>
-    </div>
-  </section>
+    <section id="input">
+      <div class="sec-head"><span class="sec-n">04</span><h2>A second input, computed the same way</h2></div>
+      <p class="sub">
+        The same engine, run on a different catalog, to show the numbers are computed rather than stored. The second
+        input is a real file in the repo: <code>data/kev-2026-only.json</code>, cut from the pinned catalog by
+        <code>data/make-extract.py</code>, which keeps every entry whose date added falls in 2026 (383 of them) and drops
+        the rest, changing nothing else. Open the file and count them.
+      </p>
+      <div class="plate">
+        <button class="btn" id="run-extract">run the engine on the 2026-only extract</button>
+        <div id="proof-b" class="plate-body"></div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Run it</h2>
-<pre class="code">git clone https://github.com/Samrudh2006/avadhi
+    <section id="own">
+      <div class="sec-head"><span class="sec-n">05</span><h2>Use your own catalog</h2></div>
+      <p class="sub">
+        Drop a KEV-format JSON file here, or paste one, and the same engine runs on it in your browser. Nothing is
+        uploaded: the file is read with the FileReader API and never leaves this page.
+      </p>
+      <div class="plate">
+        <div class="drop" id="drop">
+          <input type="file" id="file" accept=".json,application/json" />
+          <p class="drop-note">or paste the file's contents:</p>
+          <textarea id="paste" rows="4" spellcheck="false" placeholder='{"catalogVersion": "...", "vulnerabilities": [{"cveID": "...", "vendorProject": "...", "dateAdded": "2026-01-05", "dueDate": "2026-01-26"}, ...]}'></textarea>
+          <div class="row">
+            <button class="btn" id="compute">compute</button>
+            <button class="btn btn-quiet" id="use-extract">load the 2026-only extract instead</button>
+          </div>
+        </div>
+        <div id="own-result" class="plate-body"></div>
+        <p class="mech-note">
+          The CISA feed itself cannot be fetched from a browser: it is served without an
+          <code>Access-Control-Allow-Origin</code> header, so a page that tried would fail silently for you. Download it
+          yourself with <code>curl -O https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json</code>
+          and drop the file here, or use the extract above.
+        </p>
+      </div>
+    </section>
+
+    <section id="measured">
+      <div class="sec-head"><span class="sec-n">06</span><h2>Measured</h2></div>
+      <p class="sub">
+        The catalog as published on 23 December 2026, pinned by sha256. Every figure below is written by
+        <code>measure.py</code> into <code>results/measurement.json</code> and rendered from it.
+      </p>
+      <div class="stats" id="stats"></div>
+      <div class="method" id="method"></div>
+    </section>
+
+    <section id="entries">
+      <div class="sec-head"><span class="sec-n">07</span><h2>The window, entry by entry</h2></div>
+      <p class="sub">Due date minus the day it was added, for all 1867 entries. The three-day and 181-day clusters are policy, not noise.</p>
+      <div class="bars" id="windows"></div>
+    </section>
+
+    <section id="moved">
+      <div class="sec-head"><span class="sec-n">08</span><h2>Where the window moved</h2></div>
+      <p class="sub">
+        The dominant window in each month of additions, collapsed into runs. A single month that differs from both
+        neighbours is treated as noise and absorbed, so only a move that stuck is called a change.
+      </p>
+      <div class="table-wrap"><table class="findings-table" id="regimes-table"></table></div>
+    </section>
+
+    <section id="vendors">
+      <div class="sec-head"><span class="sec-n">09</span><h2>Who gets the time</h2></div>
+      <p class="sub">Vendors with at least ten entries, by median window. The window is mostly the same across vendors, which is the point: the deadline is the calendar, not the vendor.</p>
+      <div class="table-wrap"><table class="findings-table" id="vendor-table"></table></div>
+    </section>
+
+    <section id="ransom">
+      <div class="sec-head"><span class="sec-n">10</span><h2>Ransomware entries</h2></div>
+      <p class="sub">The catalog flags entries used in known ransomware campaigns. They are not given a shorter window.</p>
+      <div class="plate"><div id="ransomware"></div></div>
+    </section>
+
+    <section id="interop">
+      <div class="sec-head"><span class="sec-n">11</span><h2>Interop</h2></div>
+      <p class="sub">
+        The report exports to a MISP event, one vulnerability attribute per CVE with its window in the comment, and the
+        export is parsed back before it is counted. Sigma is not claimed: a catalog of deadlines produces no log line for
+        a rule to match.
+      </p>
+      <div class="table-wrap"><table class="findings-table" id="misp-table"></table></div>
+    </section>
+
+    <section id="run">
+      <div class="sec-head"><span class="sec-n">12</span><h2>Run it</h2></div>
+      <pre class="code">git clone https://github.com/Samrudh2006/avadhi
 cd avadhi
 
 # the whole measurement
@@ -191,21 +223,27 @@ python3 avadhi.py replay
 
 # MISP export, read back
 python3 avadhi.py misp</pre>
-    <p class="sub">Python 3.9+ and the standard library only. The catalog is a public file, no key and no account.</p>
-  </section>
+      <p class="sub">Python 3.9+ and the standard library only. The catalog is a public file, no key and no account.</p>
+    </section>
 
-  <div class="provenance" id="provenance">checking the data this page was built against…</div>
+    <div class="provenance" id="provenance">checking the data this page was built against…</div>
 
-  <footer>
+  </main>
+</div>
+
+<footer class="colophon">
+  <div class="colophon-inner">
     <p>
       avadhi is MIT licensed. Built by <a href="https://github.com/Samrudh2006">Samrudh</a>.
       The numbers come from <a href="results/measurement.json">results/measurement.json</a> and
       <a href="results/misp.json">results/misp.json</a>; the same numbers with the commands that reproduce them are in
       <a href="FACTS.md">FACTS.md</a>. Catalog source: CISA, public domain.
     </p>
-  </footer>
+    <p class="colophon-note">avadhi is Hindi for a period of time, a deadline. The page renders every figure from the
+      files in <code>results/</code>; nothing on it is typed in by hand.</p>
+  </div>
+</footer>
 
-</div>
 <script src="engine.js?v=83d942b1"></script>
 <script src="app.js?v=0b3cc597"></script>
 </body>
