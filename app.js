@@ -19,8 +19,7 @@
   // different object, and the hash check proves the object it got is the one
   // that belongs to this build. On 2026-12-28 the edge served the previous
   // deploy's results for about a minute while the page was already new.
-  var BUILD = "114f91e";
-  var DATA_SHA256 = "c0f5980158310cb35bf81ed3b7b574ed94712f5416222fdbe49156f3b4791444";
+  var DATA_SHA256 = "5672d6471e1767eb9d2a4c2b11dc264ed284465cc1885bc6e75ebed40156318a";
   var MISP_SHA256 = "f146e1f37e83d2cd6686dcda1271fa5599cdf0502600c8a078f9885be9948d83";
 
   function sha256Hex(text) {
@@ -49,11 +48,87 @@
     var ok = data.ok && misp.ok;
     el.className = "provenance" + (ok ? "" : " provenance-bad");
     el.innerHTML =
-      "<span>build <code>" + esc(BUILD) + "</code></span>" +
+      "<span>data generated <code>" + esc(String(data.body.measurement && data.body.measurement.generated || "")) + "</code></span>" +
       "<span>data <code>" + esc(data.actual.slice(0, 16)) + "…</code> " +
       (data.ok ? "matches this build" : "does NOT match this build, the edge is serving older data") + "</span>" +
       "<span>misp <code>" + esc(misp.actual.slice(0, 16)) + "…</code> " + (misp.ok ? "matches" : "does NOT match") + "</span>" +
       "<span>report <code>" + esc(String(data.body.report_sha256 || "").slice(0, 16)) + "…</code></span>";
+  }
+
+  function renderProofA(m, doc, browserHash, figures) {
+    var el = document.getElementById("proof-a");
+    if (!el) { return; }
+    var expected = m.engine.sha256;
+    var ok = browserHash === expected;
+    el.innerHTML =
+      "<p class='proof-line'><span class='proof-label'>python</span><code>" + esc(expected) + "</code></p>" +
+      "<p class='proof-line'><span class='proof-label'>browser</span><code>" + esc(browserHash) + "</code></p>" +
+      "<p class='proof-verdict " + (ok ? "proof-ok" : "proof-bad") + "'>" +
+      (ok ? "the two engines agree" : "the two engines DISAGREE, the page's numbers are not the ones the report published") +
+      "</p>" +
+      "<p class='mech-note'>Computed from <code>data/" + esc(m.snapshot.file) + "</code> at load: " +
+      figures.catalog[2] + " entries, " + figures.window.distribution.length + " distinct window lengths, " +
+      figures.vendors.length + " vendors with ten or more entries, deadlines counted as of " + esc(m.engine.as_of) + ".</p>";
+  }
+
+  function checkEngine(m) {
+    return fetch("data/" + m.snapshot.file + "?v=" + m.snapshot.sha256.slice(0, 12), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("catalog " + r.status);
+        return r.text();
+      })
+      .then(function (body) {
+        return sha256Hex(body).then(function (catalogHash) {
+          var doc = JSON.parse(body);
+          var figures = engineFigures(doc, m.engine.as_of);
+          return sha256Hex(canonical(figures)).then(function (browserHash) {
+            return { figures: figures, browserHash: browserHash, catalogHash: catalogHash };
+          });
+        });
+      });
+  }
+
+  function renderProofB(base, figures, hash) {
+    var el = document.getElementById("proof-b");
+    var baseMed = base.window.median_x2 / 2;
+    var med = figures.window.median_x2 / 2;
+    var rows = [
+      ["entries", base.catalog[2], figures.catalog[2]],
+      ["median window", baseMed + " days", med + " days"],
+      ["regimes", base.regimes.length, figures.regimes.length],
+      ["3-day entries", base.since.three_day, figures.since.three_day],
+      ["fingerprint", base.__hash, hash]
+    ].map(function (r) {
+      return "<tr><td class='id'>" + esc(r[0]) + "</td><td class='num'>" + esc(String(r[1]).slice(0, 24)) +
+        "</td><td class='num'>" + esc(String(r[2]).slice(0, 24)) + "</td></tr>";
+    }).join("");
+    var differs = hash !== base.__hash;
+    el.innerHTML =
+      "<table class='mini'><tr><th>Figure</th><th>pinned catalog</th><th>2026-only extract</th></tr>" + rows + "</table>" +
+      "<p class='proof-verdict " + (differs ? "proof-ok" : "proof-bad") + "'>" +
+      (differs ? "two inputs, two different results, nothing precomputed" : "the two inputs produced the same fingerprint, which would mean the engine is not reading the data") +
+      "</p>";
+  }
+
+  function runExtract(base, baseFigures) {
+    var btn = document.getElementById("run-extract");
+    btn.disabled = true;
+    btn.textContent = "computing…";
+    return fetch("data/kev-2026-only.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("extract " + r.status); return r.text(); })
+      .then(function (body) {
+        var doc = JSON.parse(body);
+        var figures = engineFigures(doc, base.__asOf);
+        return sha256Hex(canonical(figures)).then(function (hash) {
+          renderProofB(base, figures, hash);
+          btn.textContent = "run it again";
+          btn.disabled = false;
+        });
+      })
+      .catch(function (err) {
+        document.getElementById("proof-b").innerHTML = "<p class='proof-bad'>could not compute: " + esc(err.message) + "</p>";
+        btn.disabled = false;
+      });
   }
 
   function renderStats(m) {
@@ -216,6 +291,19 @@
       loaded.misp = misp;
       renderMisp(misp.body);
       renderProvenance(loaded.data, misp);
+      return checkEngine(loaded.data.body).then(function (engine) {
+        loaded.engine = engine;
+        var m = loaded.data.body;
+        renderProofA(m, null, engine.browserHash, engine.figures);
+        engine.figures.__hash = engine.browserHash;
+        engine.figures.__asOf = m.engine.as_of;
+        var btn = document.getElementById("run-extract");
+        if (btn) {
+          btn.addEventListener("click", function () { runExtract(engine.figures, null); });
+          // #extract is a link that lands on the second input's result.
+          if (location.hash === "#extract") { runExtract(engine.figures, null); }
+        }
+      });
     })
     .catch(function (err) {
       document.getElementById("stats").innerHTML =

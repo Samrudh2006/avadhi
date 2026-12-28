@@ -1,0 +1,166 @@
+/* avadhi's engine, shared by the page and the tests.
+ * Pure functions over a KEV catalog document: no DOM, no fetch.
+ */
+"use strict";
+
+// ---------------------------------------------------------------------
+// The engine, in the browser. Same arithmetic as avadhi.py, on integers
+// only (shares in millionths, medians in half-days), so the two cannot
+// disagree over how a float prints. Its hash is compared with the one the
+// Python wrote into results/measurement.json: that comparison is proof A.
+// ---------------------------------------------------------------------
+
+var REGIME_FROM = "2026-06-01";
+
+function dayDiff(a, b) {
+  return Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+}
+
+function medianX2(values) {
+  var v = values.slice().sort(function (x, y) { return x - y; });
+  if (!v.length) return 0;
+  var mid = Math.floor(v.length / 2);
+  return v.length % 2 ? 2 * v[mid] : v[mid - 1] + v[mid];
+}
+
+function countBy(list, key) {
+  var out = {};
+  list.forEach(function (item) { var k = key(item); out[k] = (out[k] || 0) + 1; });
+  return out;
+}
+
+function rowsFromCatalog(doc) {
+  return (doc.vulnerabilities || []).map(function (v) {
+    var added = String(v.dateAdded).slice(0, 10);
+    var due = String(v.dueDate).slice(0, 10);
+    return {
+      vendor: v.vendorProject || "",
+      added: added,
+      due: due,
+      days: dayDiff(added, due),
+      ransomware: v.knownRansomwareCampaignUse === "Known"
+    };
+  });
+}
+
+function dominantByMonth(rows) {
+  var byMonth = {};
+  rows.forEach(function (r) {
+    var m = r.added.slice(0, 7);
+    (byMonth[m] = byMonth[m] || []).push(r.days);
+  });
+  return Object.keys(byMonth).sort().map(function (m) {
+    var counts = countBy(byMonth[m], function (d) { return d; });
+    var best = null;
+    Object.keys(counts).forEach(function (d) {
+      var cand = [counts[d], Number(d)];
+      if (!best || cand[0] > best[0] || (cand[0] === best[0] && cand[1] > best[1])) { best = cand; }
+    });
+    return { month: m, entries: byMonth[m].length, days: best[1] };
+  });
+}
+
+function regimeRuns(monthly) {
+  var values = monthly.map(function (m) { return m.days; });
+  var smooth = values.slice();
+  for (var i = 1; i < values.length - 1; i++) {
+    if (values[i] !== values[i - 1] && values[i] !== values[i + 1] && values[i - 1] === values[i + 1]) {
+      smooth[i] = values[i - 1];
+    }
+  }
+  var runs = [];
+  monthly.forEach(function (m, idx) {
+    var d = smooth[idx];
+    if (runs.length && runs[runs.length - 1].days === d) {
+      runs[runs.length - 1].to = m.month;
+      runs[runs.length - 1].months += 1;
+      runs[runs.length - 1].entries += m.entries;
+    } else {
+      runs.push({ days: d, from: m.month, to: m.month, months: 1, entries: m.entries });
+    }
+  });
+  return runs.filter(function (r) { return r.months >= 2; });
+}
+
+function engineFigures(doc, asOf) {
+  var rows = rowsFromCatalog(doc);
+  var total = rows.length || 1;
+  var counts = countBy(rows, function (r) { return r.days; });
+  var dist = Object.keys(counts).map(function (d) {
+    return [Number(d), counts[d], Math.round(counts[d] * 1000000 / total)];
+  }).sort(function (a, b) { return b[1] - a[1] || a[0] - b[0]; });
+
+  var runs = regimeRuns(dominantByMonth(rows));
+  var changes = [];
+  for (var i = 1; i < runs.length; i++) {
+    changes.push([runs[i].from, runs[i - 1].days, runs[i].days, runs[i].entries]);
+  }
+
+  var recent = rows.filter(function (r) { return r.added >= REGIME_FROM; });
+  var recentCounts = countBy(recent, function (r) { return r.days; });
+
+  var known = rows.filter(function (r) { return r.ransomware; });
+  var other = rows.filter(function (r) { return !r.ransomware; });
+  var knownYears = countBy(known, function (r) { return r.added.slice(0, 4); });
+
+  var byVendor = {};
+  rows.forEach(function (r) { (byVendor[r.vendor] = byVendor[r.vendor] || []).push(r); });
+  var vendors = Object.keys(byVendor).filter(function (v) { return byVendor[v].length >= 10; }).map(function (v) {
+    var items = byVendor[v];
+    var rec = items.filter(function (r) { return r.added >= REGIME_FROM; });
+    var three = rec.filter(function (r) { return r.days === 3; }).length;
+    return [v, items.length, medianX2(items.map(function (r) { return r.days; })), rec.length, three,
+            rec.length ? Math.round(three * 1000000 / rec.length) : -1];
+  }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+
+  return {
+    catalog: [doc.catalogVersion, doc.count, rows.length],
+    window: {
+      distribution: dist,
+      median_x2: medianX2(rows.map(function (r) { return r.days; })),
+      min: Math.min.apply(null, rows.map(function (r) { return r.days; })),
+      max: Math.max.apply(null, rows.map(function (r) { return r.days; }))
+    },
+    regimes: runs.map(function (r) { return [r.days, r.from, r.to, r.months, r.entries]; }),
+    changes: changes,
+    since: {
+      from: REGIME_FROM,
+      entries: recent.length,
+      by_days: Object.keys(recentCounts).map(Number).sort(function (a, b) { return a - b; })
+        .map(function (d) { return [d, recentCounts[d]]; }),
+      three_day: recentCounts[3] || 0,
+      fourteen_day: recentCounts[14] || 0,
+      twenty_one_day: recentCounts[21] || 0
+    },
+    ransomware: {
+      known: known.length,
+      share_ppm: Math.round(known.length * 1000000 / total),
+      known_median_x2: medianX2(known.map(function (r) { return r.days; })),
+      other_median_x2: medianX2(other.map(function (r) { return r.days; })),
+      by_year: Object.keys(knownYears).map(Number).sort(function (a, b) { return a - b; })
+        .map(function (y) { return [y, knownYears[y]]; })
+    },
+    deadlines: [
+      rows.filter(function (r) { return r.due < asOf; }).length,
+      rows.filter(function (r) { return r.due >= asOf; }).length
+    ],
+    vendors: vendors
+  };
+}
+
+function canonical(value) {
+  if (Array.isArray(value)) {
+    return "[" + value.map(canonical).join(",") + "]";
+  }
+  if (value && typeof value === "object") {
+    return "{" + Object.keys(value).sort().map(function (k) {
+      return JSON.stringify(k) + ":" + canonical(value[k]);
+    }).join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { engineFigures: engineFigures, canonical: canonical, rowsFromCatalog: rowsFromCatalog, medianX2: medianX2 };
+}

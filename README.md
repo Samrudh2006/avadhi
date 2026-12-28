@@ -76,6 +76,19 @@ window length (due date minus the day it was added)
 `--snapshot` takes any other copy of the catalog, so the same tool works on
 tomorrow's file and on an archived one.
 
+## Two engines, one set of numbers
+
+The page does not display stored figures. It runs the same arithmetic in the browser
+(`engine.js`) from the catalog file and prints its canonical hash next to the hash
+`avadhi.py` wrote when the report was built. Both are on the page whether they agree
+or not, and `python3 engine_check.py` runs the same comparison in CI. The figures are
+integers only (shares in millionths, medians in half-days) so the two cannot fall out
+over how a float prints.
+
+A second input ships with the tool, `data/kev-2026-only.json`, cut from the pinned
+catalog by `data/make-extract.py`. Loading it on the page gives 383 entries and a
+median of 3 days against 1867 and 21, which is the proof that the numbers are computed.
+
 ## Measured
 
 From `measure.py` against the catalog published 2026-12-23 (2,012,516 bytes,
@@ -120,6 +133,9 @@ match, so a Sigma rule here would be a claim the tool cannot support.
 
 ```
 avadhi.py      the tool: window arithmetic, regimes, replay, MISP export
+engine.js      the same arithmetic for the browser, hashed and compared with the Python
+engine_check.py runs that comparison on the command line, for CI
+data/make-extract.py  cuts the 2026-only extract the page uses as a second input
 measure.py     the measurement behind the published numbers
 data/          the pinned catalog snapshot (kev-2026.12.23.json)
 results/       measurement.json, misp-event.json, misp.json (the page reads these)

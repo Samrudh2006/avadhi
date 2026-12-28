@@ -84,6 +84,7 @@ def main():
     print(f"ransomware: {first['ransomware']['known']} ({first['ransomware']['known_share']*100:.1f}%)")
     print(f"determinism: identical={first['measurement']['determinism']['identical']}")
     print(f"misp: {misp['checks_passed']}/{misp['checks_total']} checks, {misp['attributes']} attributes")
+    print(f"engine fingerprint: {first['engine']['sha256'][:16]}... (as of {first['engine']['as_of']})")
     print(f"wrote {args.out}")
 
 

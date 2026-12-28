@@ -65,6 +65,30 @@
   </section>
 
   <section>
+    <h2>Same numbers from a second engine</h2>
+    <p class="sub">
+      The figures above are computed twice: once by <code>avadhi.py</code> when the report was built, and once by the
+      code in this page, from the same catalog, when you loaded it. Both write their figures as integers, hash the
+      canonical form, and the two hashes are printed below whether they agree or not.
+    </p>
+    <div class="panel" id="proof-a" style="padding:14px 16px">running the browser engine…</div>
+  </section>
+
+  <section>
+    <h2>A second input, computed the same way</h2>
+    <p class="sub">
+      The same engine, run on a different catalog, to show the numbers are computed rather than stored. The second
+      input is a real file in the repo: <code>data/kev-2026-only.json</code>, cut from the pinned catalog by
+      <code>data/make-extract.py</code>, which keeps every entry whose date added falls in 2026 (383 of them) and drops
+      the rest, changing nothing else. Open the file and count them.
+    </p>
+    <div class="panel" style="padding:14px 16px">
+      <button class="btn" id="run-extract">run the engine on the 2026-only extract</button>
+      <div id="proof-b" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Measured</h2>
     <p class="sub">
       The catalog as published on 23 December 2026, pinned by sha256. Every figure below is written by
@@ -153,6 +177,7 @@ python3 avadhi.py misp</pre>
   </footer>
 
 </div>
+<script src="engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

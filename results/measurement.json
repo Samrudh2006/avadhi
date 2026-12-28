@@ -922,13 +922,18 @@
     "2025": 245,
     "2026": 383
   },
-  "report_sha256": "4cfa7596f4b0a5078171ae2b1596f8bbac7248a6e4f2b56c09fedbcc9d8ad668",
+  "engine": {
+    "sha256": "0f126e9a82401b65a7fa0d617ade56da4fd9c1e921837ed5191755aec9c4deb0",
+    "as_of": "2026-12-28",
+    "note": "sha256 of the canonical integer-only figures, so a second implementation can prove it computed the same numbers"
+  },
+  "report_sha256": "9a720eed65d859e7a67eaabbe3f267a251fb177a030f6f833d276d78883c9a00",
   "measurement": {
-    "generated": "2026-12-28T09:27:56Z",
+    "generated": "2026-12-28T17:22:20Z",
     "determinism": {
       "runs": 2,
-      "first_hash": "4cfa7596f4b0a5078171ae2b1596f8bbac7248a6e4f2b56c09fedbcc9d8ad668",
-      "second_hash": "4cfa7596f4b0a5078171ae2b1596f8bbac7248a6e4f2b56c09fedbcc9d8ad668",
+      "first_hash": "9a720eed65d859e7a67eaabbe3f267a251fb177a030f6f833d276d78883c9a00",
+      "second_hash": "9a720eed65d859e7a67eaabbe3f267a251fb177a030f6f833d276d78883c9a00",
       "identical": true
     },
     "misp": {
@@ -975,7 +980,7 @@
       "checks_passed": 8,
       "checks_total": 8
     },
-    "elapsed_s": 0.12,
+    "elapsed_s": 0.09,
     "entries_scanned": 1867
   }
 }

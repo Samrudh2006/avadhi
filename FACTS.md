@@ -130,6 +130,49 @@ jq '[.vendors[] | select(.since_regime > 0 and .since_three_day == 0)]' results/
 jq '.vendors[] | select(.vendor == "Google")' results/measurement.json
 ```
 
+## The two engines
+
+Every figure is computed twice: once by `avadhi.py` when the report is built, and
+once by `engine.js` in the browser when the page loads. Both write the figures as
+integers only (shares in millionths, medians in half-days) and hash the canonical
+form, so a float printing differently cannot make them disagree.
+
+Both hashes are printed on the page, pass or fail. The current pair:
+
+```
+python  0f126e9a82401b65a7fa0d617ade56da4fd9c1e921837ed5191755aec9c4deb0
+browser 0f126e9a82401b65a7fa0d617ade56da4fd9c1e921837ed5191755aec9c4deb0
+```
+
+```
+python3 engine_check.py          # the same comparison from the command line
+jq '.engine' results/measurement.json
+```
+
+That check earned its place immediately: the first run of it printed two different
+hashes, because the Python read the catalog version from a key the file does not
+use and hashed `null` where the browser hashed `"2026.12.23"`. One field, and the
+whole page would have been quietly claiming agreement it did not have.
+
+## A second input
+
+`data/kev-2026-only.json` is a real second input, cut from the pinned catalog by
+`data/make-extract.py`: every entry whose date added falls in 2026 (383 of 1867),
+nothing else changed. The page runs the engine on it and shows both results side by
+side, so the numbers are demonstrably computed rather than stored:
+
+| figure | pinned catalog | 2026-only extract |
+| --- | --- | --- |
+| entries | 1867 | 383 |
+| median window | 21 days | 3 days |
+| regimes | 4 | 3 |
+| fingerprint | 0f126e9a82401b65… | f086da2e1ccb4f00… |
+
+```
+python3 data/make-extract.py
+python3 avadhi.py report --snapshot data/kev-2026-only.json
+```
+
 ## Determinism and replay
 
 The report is built twice in `measure.py`; the two report hashes match. The report

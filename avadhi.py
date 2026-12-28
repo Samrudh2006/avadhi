@@ -292,8 +292,66 @@ def build_report(path, as_of=None):
         "deadlines": deadline_status(rows, as_of),
         "years": {str(y): sum(1 for r in rows if r["added"].year == y) for y in sorted({r["added"].year for r in rows})},
     }
+    report["engine"] = {
+        "sha256": engine_sha256(rows, doc, as_of),
+        "as_of": as_of.isoformat(),
+        "note": "sha256 of the canonical integer-only figures, so a second implementation can prove it computed the same numbers",
+    }
     report["report_sha256"] = report_hash(report)
     return report
+
+
+def engine_figures(rows, catalog, as_of=None):
+    """The figures a second implementation has to reproduce.
+
+    Integers only, on purpose: shares in millionths and medians in half-days, so
+    a JavaScript engine and this one cannot disagree over how a float prints.
+    The page hashes this structure and compares it with the hash stored in
+    results/measurement.json, which is the check that the two engines are one.
+    """
+    total = len(rows) or 1
+    dist = window_distribution(rows)
+    med = median([r["window_days"] for r in rows])
+    runs = regime_runs(monthly_regime(rows))
+    changes = policy_changes(runs)
+    since = since_current_regime(rows)
+    rw = ransomware_split(rows)
+    vend = vendor_stats(rows)
+    return {
+        "catalog": [catalog.get("catalogVersion") or catalog.get("version"), catalog.get("count"), len(rows)],
+        "window": {
+            "distribution": [[b["days"], b["count"], round(b["count"] * 1000000 / total)] for b in dist],
+            "median_x2": int(round((med or 0) * 2)),
+            "min": min((r["window_days"] for r in rows), default=None),
+            "max": max((r["window_days"] for r in rows), default=None),
+        },
+        "regimes": [[r["days"], r["from_month"], r["to_month"], r["months"], r["entries"]] for r in runs],
+        "changes": [[c["month"], c["from_days"], c["to_days"], c["entries"]] for c in changes],
+        "since": {
+            "from": since["from"],
+            "entries": since["entries"],
+            "by_days": [[d, n] for d, n in sorted(since["by_days"].items())],
+            "three_day": since["three_day"],
+            "fourteen_day": since["fourteen_day"],
+            "twenty_one_day": since["twenty_one_day"],
+        },
+        "ransomware": {
+            "known": rw["known"],
+            "share_ppm": round(rw["known"] * 1000000 / total),
+            "known_median_x2": int(round((rw["known_median_window"] or 0) * 2)),
+            "other_median_x2": int(round((rw["other_median_window"] or 0) * 2)),
+            "by_year": [[int(y), n] for y, n in sorted(rw["known_by_year"].items())],
+        },
+        "deadlines": [len([r for r in rows if r["due"] < (as_of or dt.date(2026, 12, 28))]),
+                      len([r for r in rows if r["due"] >= (as_of or dt.date(2026, 12, 28))])],
+        "vendors": [[v["vendor"], v["entries"], int(round((v["median_window"] or 0) * 2)), v["since_regime"], v["since_three_day"],
+                     -1 if v["since_share_three_day"] is None else round(v["since_share_three_day"] * 1000000)] for v in vend],
+    }
+
+
+def engine_sha256(rows, catalog, as_of=None):
+    canon = json.dumps(engine_figures(rows, catalog, as_of), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 
 def report_hash(report):
