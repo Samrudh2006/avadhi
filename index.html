@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>avadhi - how much time CISA actually gives you</title>
+<meta name="description" content="avadhi reads the KEV catalog as a record of deadlines instead of a list. Every entry carries the day it was added and the day it is due, so the gap between them is the window CISA granted, and the catalog becomes a dated history of how that window has changed.">
+<meta property="og:title" content="avadhi - the KEV catalog as a record of deadlines">
+<meta property="og:description" content="Twenty-one days was the rule. In 2026 it became fourteen, then three.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0b0d'/%3E%3Ccircle cx='16' cy='17' r='9' stroke='%23a78bfa' stroke-width='2.4' fill='none'/%3E%3Cpath d='M16 11 v6 l4 3' stroke='%23a78bfa' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="wordmark">avadhi<span>.</span></div>
+    <div class="tagline">the KEV catalog read as deadlines</div>
+    <nav class="top-links">
+      <a href="FACTS.md">facts</a>
+      <a href="README.md">readme</a>
+      <a href="https://github.com/Samrudh2006/avadhi">github</a>
+    </nav>
+  </header>
+
+  <h1>Twenty-one days was the rule. Then fourteen. Then three.</h1>
+
+  <p class="lede">
+    The Known Exploited Vulnerabilities catalog is read as a list: these CVEs are being exploited, patch them.
+    <strong>avadhi</strong> reads the same file as a record of deadlines. Every entry carries the day it was added and
+    the day it is due, so the gap between them is the window CISA granted, and 1867 entries become a dated history of
+    that window: six months when the catalog started, twenty-one days for four years, fourteen days for a quarter, and
+    three days since June 2026.
+  </p>
+
+  <section>
+    <h2>What is different</h2>
+    <p class="stage">Four mechanisms, each doing one thing</p>
+    <div class="mech-grid">
+      <article class="mech">
+        <div class="mech-name">Pinned snapshot</div>
+        <p class="mech-line">a number here names the bytes it came from, so it can be checked instead of believed.</p>
+        <div class="mech-proof" id="mech-snapshot"></div>
+      </article>
+      <article class="mech">
+        <div class="mech-name">Window, not list</div>
+        <p class="mech-line">the gap between the day it was added and the day it is due is the only number this tool is about.</p>
+        <div class="mech-proof" id="mech-window"></div>
+      </article>
+      <article class="mech">
+        <div class="mech-name">Dated regimes</div>
+        <p class="mech-line">a policy change is a month where the dominant window moves, and it can be read off the file.</p>
+        <div class="mech-proof" id="mech-regimes"></div>
+      </article>
+      <article class="mech">
+        <div class="mech-name">Offline replay</div>
+        <p class="mech-line">every figure recomputes from the saved file with no network, and says whether it still agrees.</p>
+        <div class="mech-proof" id="mech-replay"></div>
+      </article>
+    </div>
+    <p class="mech-foot">Every figure above is read from a file in <code>results/</code>.</p>
+  </section>
+
+  <section>
+    <h2>Measured</h2>
+    <p class="sub">
+      The catalog as published on 23 December 2026, pinned by sha256. Every figure below is written by
+      <code>measure.py</code> into <code>results/measurement.json</code> and rendered from it.
+    </p>
+    <div class="stats" id="stats"></div>
+    <div class="method" id="method"></div>
+  </section>
+
+  <section>
+    <h2>The window, entry by entry</h2>
+    <p class="sub">Due date minus the day it was added, for all 1867 entries. The three-day and 181-day clusters are policy, not noise.</p>
+    <div class="bars" id="windows"></div>
+  </section>
+
+  <section>
+    <h2>Where the window moved</h2>
+    <p class="sub">
+      The dominant window in each month of additions, collapsed into runs. A single month that differs from both
+      neighbours is treated as noise and absorbed, so only a move that stuck is called a change.
+    </p>
+    <div class="panel" style="padding:6px 6px 2px">
+      <table class="findings-table" id="regimes-table"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who gets the time</h2>
+    <p class="sub">Vendors with at least ten entries, by median window. The window is mostly the same across vendors, which is the point: the deadline is the calendar, not the vendor.</p>
+    <div class="panel" style="padding:6px 6px 2px">
+      <table class="findings-table" id="vendor-table"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ransomware entries</h2>
+    <p class="sub">The catalog flags entries used in known ransomware campaigns. They are not given a shorter window.</p>
+    <div class="panel" style="padding:14px 16px">
+      <div id="ransomware"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Interop</h2>
+    <p class="sub">
+      The report exports to a MISP event, one vulnerability attribute per CVE with its window in the comment, and the
+      export is parsed back before it is counted. Sigma is not claimed: a catalog of deadlines produces no log line for
+      a rule to match.
+    </p>
+    <div class="panel" style="padding:6px 6px 2px">
+      <table class="findings-table" id="misp-table"></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Run it</h2>
+<pre class="code">git clone https://github.com/Samrudh2006/avadhi
+cd avadhi
+
+# the whole measurement
+python3 avadhi.py report
+
+# just the window distribution
+python3 avadhi.py windows
+
+# per-vendor windows, ten entries or more
+python3 avadhi.py vendors --min-entries 10
+
+# recompute every figure from the pinned snapshot and compare
+python3 avadhi.py replay
+
+# MISP export, read back
+python3 avadhi.py misp</pre>
+    <p class="sub">Python 3.9+ and the standard library only. The catalog is a public file, no key and no account.</p>
+  </section>
+
+  <footer>
+    <p>
+      avadhi is MIT licensed. Built by <a href="https://github.com/Samrudh2006">Samrudh</a>.
+      The numbers come from <a href="results/measurement.json">results/measurement.json</a> and
+      <a href="results/misp.json">results/misp.json</a>; the same numbers with the commands that reproduce them are in
+      <a href="FACTS.md">FACTS.md</a>. Catalog source: CISA, public domain.
+    </p>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

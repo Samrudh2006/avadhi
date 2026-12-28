@@ -1,0 +1,883 @@
+{
+  "tool": {
+    "name": "avadhi",
+    "version": "1.0.0"
+  },
+  "catalog": {
+    "version": "2026.12.23",
+    "released": "2026-12-23T17:48:01.4745Z",
+    "count": 1867,
+    "entries_read": 1867
+  },
+  "snapshot": {
+    "file": "kev-2026.12.23.json",
+    "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
+    "bytes": 2012516,
+    "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+  },
+  "window": {
+    "distribution": [
+      {
+        "days": 21,
+        "count": 1025,
+        "share": 0.549
+      },
+      {
+        "days": 14,
+        "count": 305,
+        "share": 0.1634
+      },
+      {
+        "days": 181,
+        "count": 238,
+        "share": 0.1275
+      },
+      {
+        "days": 3,
+        "count": 230,
+        "share": 0.1232
+      },
+      {
+        "days": 7,
+        "count": 20,
+        "share": 0.0107
+      },
+      {
+        "days": 182,
+        "count": 11,
+        "share": 0.0059
+      },
+      {
+        "days": 4,
+        "count": 8,
+        "share": 0.0043
+      },
+      {
+        "days": 184,
+        "count": 8,
+        "share": 0.0043
+      },
+      {
+        "days": 1,
+        "count": 6,
+        "share": 0.0032
+      },
+      {
+        "days": 2,
+        "count": 4,
+        "share": 0.0021
+      },
+      {
+        "days": 31,
+        "count": 4,
+        "share": 0.0021
+      },
+      {
+        "days": 8,
+        "count": 2,
+        "share": 0.0011
+      },
+      {
+        "days": 12,
+        "count": 2,
+        "share": 0.0011
+      },
+      {
+        "days": 5,
+        "count": 1,
+        "share": 0.0005
+      },
+      {
+        "days": 24,
+        "count": 1,
+        "share": 0.0005
+      },
+      {
+        "days": 25,
+        "count": 1,
+        "share": 0.0005
+      },
+      {
+        "days": 43,
+        "count": 1,
+        "share": 0.0005
+      }
+    ],
+    "regimes": [
+      {
+        "days": 21,
+        "entries": 1025,
+        "first_added": "2022-03-03",
+        "last_added": "2026-03-05",
+        "span_days": 1463
+      },
+      {
+        "days": 14,
+        "entries": 305,
+        "first_added": "2021-11-03",
+        "last_added": "2026-12-18",
+        "span_days": 1871
+      },
+      {
+        "days": 181,
+        "entries": 238,
+        "first_added": "2021-11-03",
+        "last_added": "2022-02-25",
+        "span_days": 114
+      },
+      {
+        "days": 3,
+        "entries": 230,
+        "first_added": "2026-01-27",
+        "last_added": "2026-12-23",
+        "span_days": 330
+      }
+    ],
+    "median_days": 21,
+    "min_days": 1,
+    "max_days": 184
+  },
+  "monthly": [
+    {
+      "month": "2021-11",
+      "entries": 291,
+      "dominant_days": 181,
+      "dominant_share": 0.649
+    },
+    {
+      "month": "2021-12",
+      "entries": 20,
+      "dominant_days": 182,
+      "dominant_share": 0.55
+    },
+    {
+      "month": "2022-01",
+      "entries": 40,
+      "dominant_days": 181,
+      "dominant_share": 0.625
+    },
+    {
+      "month": "2022-02",
+      "entries": 32,
+      "dominant_days": 181,
+      "dominant_share": 0.75
+    },
+    {
+      "month": "2022-03",
+      "entries": 226,
+      "dominant_days": 21,
+      "dominant_share": 0.827
+    },
+    {
+      "month": "2022-04",
+      "entries": 45,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2022-05",
+      "entries": 83,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2022-06",
+      "entries": 48,
+      "dominant_days": 14,
+      "dominant_share": 0.729
+    },
+    {
+      "month": "2022-07",
+      "entries": 3,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2022-08",
+      "entries": 23,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2022-09",
+      "entries": 24,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2022-10",
+      "entries": 12,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2022-11",
+      "entries": 10,
+      "dominant_days": 21,
+      "dominant_share": 0.5
+    },
+    {
+      "month": "2022-12",
+      "entries": 9,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-01",
+      "entries": 5,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-02",
+      "entries": 14,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-03",
+      "entries": 18,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-04",
+      "entries": 17,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-05",
+      "entries": 19,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-06",
+      "entries": 24,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-07",
+      "entries": 16,
+      "dominant_days": 21,
+      "dominant_share": 0.938
+    },
+    {
+      "month": "2023-08",
+      "entries": 8,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-09",
+      "entries": 19,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2023-10",
+      "entries": 18,
+      "dominant_days": 21,
+      "dominant_share": 0.833
+    },
+    {
+      "month": "2023-11",
+      "entries": 18,
+      "dominant_days": 21,
+      "dominant_share": 0.722
+    },
+    {
+      "month": "2023-12",
+      "entries": 11,
+      "dominant_days": 21,
+      "dominant_share": 0.909
+    },
+    {
+      "month": "2024-01",
+      "entries": 21,
+      "dominant_days": 21,
+      "dominant_share": 0.81
+    },
+    {
+      "month": "2024-02",
+      "entries": 9,
+      "dominant_days": 21,
+      "dominant_share": 0.778
+    },
+    {
+      "month": "2024-03",
+      "entries": 10,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-04",
+      "entries": 10,
+      "dominant_days": 21,
+      "dominant_share": 0.6
+    },
+    {
+      "month": "2024-05",
+      "entries": 14,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-06",
+      "entries": 9,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-07",
+      "entries": 14,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-08",
+      "entries": 19,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-09",
+      "entries": 25,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-10",
+      "entries": 17,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-11",
+      "entries": 22,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2024-12",
+      "entries": 16,
+      "dominant_days": 21,
+      "dominant_share": 0.938
+    },
+    {
+      "month": "2025-01",
+      "entries": 14,
+      "dominant_days": 21,
+      "dominant_share": 0.857
+    },
+    {
+      "month": "2025-02",
+      "entries": 27,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2025-03",
+      "entries": 32,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2025-04",
+      "entries": 15,
+      "dominant_days": 21,
+      "dominant_share": 0.933
+    },
+    {
+      "month": "2025-05",
+      "entries": 24,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2025-06",
+      "entries": 20,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2025-07",
+      "entries": 20,
+      "dominant_days": 21,
+      "dominant_share": 0.8
+    },
+    {
+      "month": "2025-08",
+      "entries": 15,
+      "dominant_days": 21,
+      "dominant_share": 0.8
+    },
+    {
+      "month": "2025-09",
+      "entries": 16,
+      "dominant_days": 21,
+      "dominant_share": 0.875
+    },
+    {
+      "month": "2025-10",
+      "entries": 31,
+      "dominant_days": 21,
+      "dominant_share": 1.0
+    },
+    {
+      "month": "2025-11",
+      "entries": 11,
+      "dominant_days": 21,
+      "dominant_share": 0.818
+    },
+    {
+      "month": "2025-12",
+      "entries": 20,
+      "dominant_days": 21,
+      "dominant_share": 0.75
+    },
+    {
+      "month": "2026-01",
+      "entries": 17,
+      "dominant_days": 21,
+      "dominant_share": 0.882
+    },
+    {
+      "month": "2026-02",
+      "entries": 28,
+      "dominant_days": 21,
+      "dominant_share": 0.786
+    },
+    {
+      "month": "2026-03",
+      "entries": 26,
+      "dominant_days": 14,
+      "dominant_share": 0.538
+    },
+    {
+      "month": "2026-04",
+      "entries": 31,
+      "dominant_days": 14,
+      "dominant_share": 0.742
+    },
+    {
+      "month": "2026-05",
+      "entries": 21,
+      "dominant_days": 14,
+      "dominant_share": 0.619
+    },
+    {
+      "month": "2026-06",
+      "entries": 23,
+      "dominant_days": 3,
+      "dominant_share": 0.739
+    },
+    {
+      "month": "2026-07",
+      "entries": 26,
+      "dominant_days": 3,
+      "dominant_share": 0.846
+    },
+    {
+      "month": "2026-08",
+      "entries": 31,
+      "dominant_days": 3,
+      "dominant_share": 0.71
+    },
+    {
+      "month": "2026-09",
+      "entries": 43,
+      "dominant_days": 3,
+      "dominant_share": 0.791
+    },
+    {
+      "month": "2026-10",
+      "entries": 36,
+      "dominant_days": 3,
+      "dominant_share": 0.806
+    },
+    {
+      "month": "2026-11",
+      "entries": 44,
+      "dominant_days": 3,
+      "dominant_share": 0.75
+    },
+    {
+      "month": "2026-12",
+      "entries": 57,
+      "dominant_days": 3,
+      "dominant_share": 0.825
+    }
+  ],
+  "regimes_over_time": [
+    {
+      "days": 181,
+      "from_month": "2021-11",
+      "to_month": "2022-02",
+      "months": 4,
+      "entries": 383
+    },
+    {
+      "days": 21,
+      "from_month": "2022-03",
+      "to_month": "2026-02",
+      "months": 48,
+      "entries": 1146
+    },
+    {
+      "days": 14,
+      "from_month": "2026-03",
+      "to_month": "2026-05",
+      "months": 3,
+      "entries": 78
+    },
+    {
+      "days": 3,
+      "from_month": "2026-06",
+      "to_month": "2026-12",
+      "months": 7,
+      "entries": 260
+    }
+  ],
+  "policy_changes": [
+    {
+      "month": "2022-03",
+      "from_days": 181,
+      "to_days": 21,
+      "entries": 1146
+    },
+    {
+      "month": "2026-03",
+      "from_days": 21,
+      "to_days": 14,
+      "entries": 78
+    },
+    {
+      "month": "2026-06",
+      "from_days": 14,
+      "to_days": 3,
+      "entries": 260
+    }
+  ],
+  "vendors": [
+    {
+      "vendor": "Microsoft",
+      "entries": 396,
+      "median_window": 21.0,
+      "ransomware": 118,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Cisco",
+      "entries": 106,
+      "median_window": 17.5,
+      "ransomware": 7,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Apple",
+      "entries": 99,
+      "median_window": 21,
+      "ransomware": 0,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-22"
+    },
+    {
+      "vendor": "Adobe",
+      "entries": 84,
+      "median_window": 21.0,
+      "ransomware": 11,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Google",
+      "entries": 78,
+      "median_window": 21.0,
+      "ransomware": 0,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Oracle",
+      "entries": 46,
+      "median_window": 21.0,
+      "ransomware": 13,
+      "first_added": "2021-11-03",
+      "last_added": "2026-08-24"
+    },
+    {
+      "vendor": "Apache",
+      "entries": 45,
+      "median_window": 21,
+      "ransomware": 8,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Ivanti",
+      "entries": 38,
+      "median_window": 21.0,
+      "ransomware": 12,
+      "first_added": "2021-11-03",
+      "last_added": "2026-10-30"
+    },
+    {
+      "vendor": "Fortinet",
+      "entries": 34,
+      "median_window": 17.5,
+      "ransomware": 14,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Linux",
+      "entries": 33,
+      "median_window": 21,
+      "ransomware": 2,
+      "first_added": "2021-12-10",
+      "last_added": "2026-12-09"
+    },
+    {
+      "vendor": "Citrix",
+      "entries": 27,
+      "median_window": 21,
+      "ransomware": 7,
+      "first_added": "2021-11-03",
+      "last_added": "2026-10-04"
+    },
+    {
+      "vendor": "D-Link",
+      "entries": 26,
+      "median_window": 21.0,
+      "ransomware": 2,
+      "first_added": "2021-11-03",
+      "last_added": "2026-04-24"
+    },
+    {
+      "vendor": "VMware",
+      "entries": 26,
+      "median_window": 21.0,
+      "ransomware": 10,
+      "first_added": "2021-11-03",
+      "last_added": "2025-03-04"
+    },
+    {
+      "vendor": "Mitel",
+      "entries": 20,
+      "median_window": 3.0,
+      "ransomware": 5,
+      "first_added": "2022-03-25",
+      "last_added": "2026-12-18"
+    },
+    {
+      "vendor": "SonicWall",
+      "entries": 20,
+      "median_window": 14.0,
+      "ransomware": 13,
+      "first_added": "2021-11-03",
+      "last_added": "2026-11-06"
+    },
+    {
+      "vendor": "Synacor",
+      "entries": 19,
+      "median_window": 21,
+      "ransomware": 6,
+      "first_added": "2022-01-10",
+      "last_added": "2026-08-21"
+    },
+    {
+      "vendor": "Android",
+      "entries": 17,
+      "median_window": 21,
+      "ransomware": 0,
+      "first_added": "2021-11-03",
+      "last_added": "2026-06-02"
+    },
+    {
+      "vendor": "Palo Alto Networks",
+      "entries": 17,
+      "median_window": 21,
+      "ransomware": 6,
+      "first_added": "2022-01-10",
+      "last_added": "2026-12-10"
+    },
+    {
+      "vendor": "SAP",
+      "entries": 16,
+      "median_window": 21.0,
+      "ransomware": 3,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Samsung",
+      "entries": 15,
+      "median_window": 21,
+      "ransomware": 0,
+      "first_added": "2022-11-08",
+      "last_added": "2026-04-24"
+    },
+    {
+      "vendor": "Atlassian",
+      "entries": 14,
+      "median_window": 21.0,
+      "ransomware": 8,
+      "first_added": "2021-11-03",
+      "last_added": "2026-10-15"
+    },
+    {
+      "vendor": "Zyxel",
+      "entries": 14,
+      "median_window": 21.0,
+      "ransomware": 2,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "Mozilla",
+      "entries": 13,
+      "median_window": 21,
+      "ransomware": 1,
+      "first_added": "2021-11-03",
+      "last_added": "2025-10-06"
+    },
+    {
+      "vendor": "Qualcomm",
+      "entries": 12,
+      "median_window": 21.0,
+      "ransomware": 0,
+      "first_added": "2021-11-03",
+      "last_added": "2026-03-03"
+    },
+    {
+      "vendor": "Trend Micro",
+      "entries": 12,
+      "median_window": 21.0,
+      "ransomware": 0,
+      "first_added": "2021-11-03",
+      "last_added": "2026-05-21"
+    },
+    {
+      "vendor": "F5",
+      "entries": 11,
+      "median_window": 14,
+      "ransomware": 4,
+      "first_added": "2021-11-03",
+      "last_added": "2026-12-16"
+    },
+    {
+      "vendor": "QNAP",
+      "entries": 11,
+      "median_window": 21,
+      "ransomware": 9,
+      "first_added": "2022-03-31",
+      "last_added": "2023-12-21"
+    },
+    {
+      "vendor": "Roundcube",
+      "entries": 11,
+      "median_window": 21,
+      "ransomware": 0,
+      "first_added": "2021-11-03",
+      "last_added": "2026-02-20"
+    },
+    {
+      "vendor": "SolarWinds",
+      "entries": 11,
+      "median_window": 14,
+      "ransomware": 2,
+      "first_added": "2021-11-03",
+      "last_added": "2026-06-05"
+    }
+  ],
+  "vendors_total": 312,
+  "ransomware": {
+    "known": 366,
+    "known_share": 0.196,
+    "known_median_window": 21.0,
+    "other_median_window": 21,
+    "known_by_year": {
+      "2021": 84,
+      "2022": 132,
+      "2023": 44,
+      "2024": 44,
+      "2025": 32,
+      "2026": 30
+    }
+  },
+  "deadlines": {
+    "as_of": "2026-12-28",
+    "deadlines_passed": 1861,
+    "deadlines_ahead": 6,
+    "next_due": "2026-12-30"
+  },
+  "years": {
+    "2021": 311,
+    "2022": 555,
+    "2023": 187,
+    "2024": 186,
+    "2025": 245,
+    "2026": 383
+  },
+  "report_sha256": "d523014be94f242f85b87eaa601618c33def8098d5512e1e86f68faf63e4c501",
+  "measurement": {
+    "generated": "2026-12-28T03:33:28Z",
+    "determinism": {
+      "runs": 2,
+      "first_hash": "a4dff9b5d58731159cf99e1f682dc622784630b07ebf3a6e78c61198325891d7",
+      "second_hash": "a4dff9b5d58731159cf99e1f682dc622784630b07ebf3a6e78c61198325891d7",
+      "identical": true
+    },
+    "misp": {
+      "event_info": "avadhi KEV patch windows, catalog 2026.12.23",
+      "attributes": 53,
+      "attributes_by_type": {
+        "text": 3,
+        "vulnerability": 50
+      },
+      "checks": [
+        {
+          "check": "event has uuid",
+          "ok": true
+        },
+        {
+          "check": "event has info",
+          "ok": true
+        },
+        {
+          "check": "attributes present",
+          "ok": true
+        },
+        {
+          "check": "every attribute has a uuid",
+          "ok": true
+        },
+        {
+          "check": "types are MISP types",
+          "ok": true
+        },
+        {
+          "check": "values are non-empty",
+          "ok": true
+        },
+        {
+          "check": "CVE ids look like CVE ids",
+          "ok": true
+        },
+        {
+          "check": "every attribute carries a tag",
+          "ok": true
+        }
+      ],
+      "checks_passed": 8,
+      "checks_total": 8
+    },
+    "elapsed_s": 0.14,
+    "entries_scanned": 1867
+  }
+}

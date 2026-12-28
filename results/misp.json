@@ -1,0 +1,44 @@
+{
+  "event_info": "avadhi KEV patch windows, catalog 2026.12.23",
+  "attributes": 53,
+  "attributes_by_type": {
+    "text": 3,
+    "vulnerability": 50
+  },
+  "checks": [
+    {
+      "check": "event has uuid",
+      "ok": true
+    },
+    {
+      "check": "event has info",
+      "ok": true
+    },
+    {
+      "check": "attributes present",
+      "ok": true
+    },
+    {
+      "check": "every attribute has a uuid",
+      "ok": true
+    },
+    {
+      "check": "types are MISP types",
+      "ok": true
+    },
+    {
+      "check": "values are non-empty",
+      "ok": true
+    },
+    {
+      "check": "CVE ids look like CVE ids",
+      "ok": true
+    },
+    {
+      "check": "every attribute carries a tag",
+      "ok": true
+    }
+  ],
+  "checks_passed": 8,
+  "checks_total": 8
+}

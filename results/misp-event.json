@@ -1,0 +1,867 @@
+{
+  "Event": {
+    "uuid": "22fa5745-3b0a-4fc6-b64c-e83fef0b009e",
+    "info": "avadhi KEV patch windows, catalog 2026.12.23",
+    "distribution": "0",
+    "threat_level_id": "3",
+    "analysis": "2",
+    "Attribute": [
+      {
+        "uuid": "ca482eb8-2410-4d2b-95c3-5e5d3d468d86",
+        "category": "Vulnerability",
+        "type": "text",
+        "value": "KEV window 21 days on 1025 entries",
+        "to_ids": false,
+        "comment": "avadhi, catalog 2026.12.23",
+        "Tag": [
+          {
+            "name": "tlp:white"
+          },
+          {
+            "name": "avadhi:window-21d"
+          }
+        ]
+      },
+      {
+        "uuid": "c956ca5a-1b61-47b2-89c4-44a447153efe",
+        "category": "Vulnerability",
+        "type": "text",
+        "value": "KEV window 14 days on 305 entries",
+        "to_ids": false,
+        "comment": "avadhi, catalog 2026.12.23",
+        "Tag": [
+          {
+            "name": "tlp:white"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "303b4946-f42e-4199-94f8-39bfd9140a19",
+        "category": "Vulnerability",
+        "type": "text",
+        "value": "KEV window 181 days on 238 entries",
+        "to_ids": false,
+        "comment": "avadhi, catalog 2026.12.23",
+        "Tag": [
+          {
+            "name": "tlp:white"
+          },
+          {
+            "name": "avadhi:window-181d"
+          }
+        ]
+      },
+      {
+        "uuid": "790fa814-423d-408a-ad28-dd64aa165250",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-156442",
+        "to_ids": false,
+        "comment": "Quantum CatDV, added 2026-12-23, due 2026-12-26 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "d897b24b-eea7-4378-81e1-e8adc26be815",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-156441",
+        "to_ids": false,
+        "comment": "Quantum CatDV, added 2026-12-23, due 2026-12-26 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "00ac2c6f-b426-43ba-8245-a5dd493ba253",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-125615",
+        "to_ids": false,
+        "comment": "Six Apart Movable Type, added 2026-12-23, due 2026-12-26 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "5e0d19fd-f717-4f6e-a14e-a1f2b51d0897",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-144980",
+        "to_ids": false,
+        "comment": "Six Apart Movable Type, added 2026-12-23, due 2026-12-26 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "2c9ad983-b088-4644-91f2-369ec2471eb7",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-138442",
+        "to_ids": false,
+        "comment": "ServiceNow ServiceNow AI Platform, added 2026-12-22, due 2026-12-25 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "0f4f58ff-bfc3-4940-8859-2709f053b01b",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-145459",
+        "to_ids": false,
+        "comment": "Apple iOS and iPadOS, added 2026-12-22, due 2026-12-25 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "b979bef4-d617-4ec6-ad7e-2552e267a5d7",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-152070",
+        "to_ids": false,
+        "comment": "Acronis Acronis Backup, added 2026-12-18, due 2027-01-01 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "482c3ee3-1f72-4a8d-9b6c-d4ea678a9956",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-152079",
+        "to_ids": false,
+        "comment": "Acronis Acronis Backup, added 2026-12-18, due 2027-01-01 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "b588189f-c232-4f68-be48-f3c00615d5e8",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-146888",
+        "to_ids": false,
+        "comment": "Mitel MiCollab, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "d5bb65dd-04d2-4436-b2d0-73991f3193ce",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-146879",
+        "to_ids": false,
+        "comment": "Mitel MiCollab, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "5ec60c63-c238-42dd-bfe0-3a0a2828e417",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-146868",
+        "to_ids": false,
+        "comment": "Mitel MiCollab and MiVoice, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "f267ae3b-4f61-41aa-b62a-a8ad2bad2481",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-146859",
+        "to_ids": false,
+        "comment": "Mitel MiCollab, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "ae8714c2-3c2e-4119-8ee1-02d9792d6dee",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-146857",
+        "to_ids": false,
+        "comment": "Mitel MiCollab, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "4e04e33d-6a77-41b3-a47a-2350087ed251",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-155117",
+        "to_ids": false,
+        "comment": "Mitel MiCollab, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "76313977-844d-4d6d-ba8a-d9ed8d648d33",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-155111",
+        "to_ids": false,
+        "comment": "Mitel MiCollab, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "4198aa74-7ae3-4043-a75d-f619a6e8fb6c",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-155112",
+        "to_ids": false,
+        "comment": "Mitel MiCollab, added 2026-12-18, due 2026-12-21 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "85975925-5dac-4bdf-953b-e527ffe3768b",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-151754",
+        "to_ids": false,
+        "comment": "Barracuda Networks Email Security Gateway (ESG), added 2026-12-17, due 2026-12-20 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "c9f3a22c-b407-4f6a-82ab-e4357d0fe803",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-154269",
+        "to_ids": false,
+        "comment": "Drupal Core, added 2026-12-17, due 2026-12-20 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "67cc61ef-0532-4c91-9e00-36fbe9c5a744",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-133146",
+        "to_ids": false,
+        "comment": "Ping Identity PingAM, added 2026-12-17, due 2026-12-20 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "a623f797-1f28-4af4-8e43-c63ef9e686c5",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2022-32793",
+        "to_ids": false,
+        "comment": "Apple Multiple Products, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "5db8b488-18c0-4fa5-b1a7-231eeb100300",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2022-26771",
+        "to_ids": false,
+        "comment": "Apple Multiple Products, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "eed1cedb-27f6-4315-975d-82523117a45a",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2024-3157",
+        "to_ids": false,
+        "comment": "Google Chromium, added 2026-12-16, due 2026-12-30 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "06e0de21-dca5-4e5b-9526-7dc82d8c6eaa",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-120017",
+        "to_ids": false,
+        "comment": "SAP NetWeaver AS ABAP and ABAP Platform, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "c6303e07-ca0d-4be2-b817-2a4225c1ae69",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2025-29927",
+        "to_ids": false,
+        "comment": "Vercel Next.js, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "52e94bad-842a-436e-ac26-e4b3e9693b9d",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-86934",
+        "to_ids": false,
+        "comment": "Claris FileMaker Server, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "be8e003b-fbd2-4aa9-8278-9e104f0ed15b",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-58072",
+        "to_ids": false,
+        "comment": "Veeam Service Provider Console, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "39aa1792-b8af-4f03-bb1f-a5608f259df8",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-58073",
+        "to_ids": false,
+        "comment": "Veeam Service Provider Console, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "fecdf150-047e-4c96-820b-1e3a6ebf6762",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-41225",
+        "to_ids": false,
+        "comment": "F5 BIG-IP, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "ce3178dd-b704-48d4-8bad-89bed09b1e9d",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2025-54249",
+        "to_ids": false,
+        "comment": "Adobe Experience Manager, added 2026-12-16, due 2026-12-30 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "ac16aac5-6d34-4b9b-abc6-24871e9138c3",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2025-4576",
+        "to_ids": false,
+        "comment": "Liferay Portal and DXP, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "49a58c85-1279-4f74-bb27-debbed82b1d9",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2025-4123",
+        "to_ids": false,
+        "comment": "Grafana Grafana, added 2026-12-16, due 2026-12-30 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "e79ad59a-741f-4dfb-89bc-4fef4b323e6a",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2025-4388",
+        "to_ids": false,
+        "comment": "Liferay Portal and DXP, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "cd7e6bc5-4c08-4975-b556-a5bd33696d1a",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2025-46337",
+        "to_ids": false,
+        "comment": "ADOdb ADOdb, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "e3031b38-b890-448f-bbdb-9c4216e2b453",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2024-38474",
+        "to_ids": false,
+        "comment": "Apache HTTP Server, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "a671b226-8f22-4f43-a7a3-b9cf14e54e3b",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2024-25608",
+        "to_ids": false,
+        "comment": "Liferay Portal and DXP, added 2026-12-16, due 2026-12-30 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "a9a21c6e-a3f2-4d0c-835f-4c82b63398b2",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2024-37152",
+        "to_ids": false,
+        "comment": "Argo Project Argo CD, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "b51be512-5076-41fa-930d-06ac16a06176",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2023-45648",
+        "to_ids": false,
+        "comment": "Apache Tomcat, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "10aa9434-7671-4a50-b951-d1052e604d0c",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2022-0342",
+        "to_ids": false,
+        "comment": "Zyxel Multiple Firewalls, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "cd41b74d-d1f4-4899-a4bb-54a01eb91b9a",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-142383",
+        "to_ids": false,
+        "comment": "Fortinet FortiWeb, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "195ac1e6-b279-4c85-b9cc-bb49b9f50d53",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-131524",
+        "to_ids": false,
+        "comment": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "2282e414-a596-49cf-a0fc-8876fbf568df",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-145705",
+        "to_ids": false,
+        "comment": "Microsoft Windows, added 2026-12-16, due 2026-12-19 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "a466aa96-1328-439c-b063-b22164f77e6d",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-142119",
+        "to_ids": false,
+        "comment": "ONLYOFFICE Workspace, added 2026-12-15, due 2026-12-18 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "8b27eea0-1e41-4095-b24b-f750d6460d3f",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-123903",
+        "to_ids": false,
+        "comment": "Broadcom VMware vCenter Server, added 2026-12-15, due 2026-12-18 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "709a83eb-0563-4217-b541-9693f800d450",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-140097",
+        "to_ids": false,
+        "comment": "Vite Vite, added 2026-12-11, due 2026-12-14 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "1abb6847-8db2-4401-8980-cc3b4e7b1ccd",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-136858",
+        "to_ids": false,
+        "comment": "JetBrains TeamCity, added 2026-12-10, due 2026-12-13 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "2d2903f8-a8f8-4d65-88e6-621a61c286c8",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-147577",
+        "to_ids": false,
+        "comment": "Fortinet FortiAnalyzer and FortiManager, added 2026-12-10, due 2026-12-13 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "3b48dccc-f6cf-4bff-9d8d-60a6fe1b318a",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-0342",
+        "to_ids": false,
+        "comment": "Palo Alto Networks PAN-OS, added 2026-12-10, due 2026-12-24 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "71f24b5b-ef57-4123-8eca-0fde9f493c44",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-105519",
+        "to_ids": false,
+        "comment": "Microsoft Windows, added 2026-12-10, due 2026-12-13 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      },
+      {
+        "uuid": "756530d8-2733-46ba-92e2-764643687e46",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-23871",
+        "to_ids": false,
+        "comment": "Meta Platforms WhatsApp, added 2026-12-09, due 2026-12-23 (14 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-14d"
+          }
+        ]
+      },
+      {
+        "uuid": "eceb708d-d61c-4880-b6bd-14f6f9c95e87",
+        "category": "Vulnerability",
+        "type": "vulnerability",
+        "value": "CVE-2026-52910",
+        "to_ids": false,
+        "comment": "Linux Kernel, added 2026-12-09, due 2026-12-12 (3 days)",
+        "Tag": [
+          {
+            "name": "kev"
+          },
+          {
+            "name": "avadhi:window-3d"
+          }
+        ]
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:white"
+      },
+      {
+        "name": "avadhi"
+      }
+    ]
+  }
+}
