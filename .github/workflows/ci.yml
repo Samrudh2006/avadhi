@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    # 3.9 is not in the runner image for ubuntu-latest, so pin the image.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Window arithmetic
+        run: python3 avadhi.py selftest
+      - name: Report builds from the pinned snapshot
+        run: python3 avadhi.py report --snapshot data/kev-2026.12.23.json --out /tmp/report.json
+      - name: Replay agrees with the committed report
+        run: python3 avadhi.py replay
