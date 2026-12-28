@@ -103,6 +103,12 @@ python3 avadhi.py replay
 jq '.measurement.determinism' results/measurement.json
 ```
 
+The first CI run failed here, and the failure was real. `measure.py` stamps a
+measurement block onto the report after the figures are built, the stored hash
+covered that block, and so a replay of the same data recomputed a different hash.
+The hash now covers the figures only. This is the one number in the tool that was
+wrong when it was first published, and the check that caught it runs on every push.
+
 ## Interop
 
 The MISP export carries 53 attributes (3 `text` for the top window lengths, 50
