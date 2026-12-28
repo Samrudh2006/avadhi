@@ -131,14 +131,20 @@
       });
   }
 
-  function validateCatalog(doc) {
-    if (!doc || typeof doc !== "object") { return "that is not a JSON object"; }
-    if (!Array.isArray(doc.vulnerabilities)) { return "no vulnerabilities array, so it is not a KEV catalog"; }
-    var bad = doc.vulnerabilities.filter(function (v) {
-      return !v || !v.dateAdded || !v.dueDate || isNaN(Date.parse(String(v.dateAdded))) || isNaN(Date.parse(String(v.dueDate)));
+  function cleanCatalog(doc) {
+    // Entries without a usable dateAdded and dueDate cannot carry a window, so
+    // they are dropped before anything is computed. Saying "skipped" while still
+    // counting them is how a median becomes NaN, which this did until a mixed
+    // file was run through it.
+    if (!doc || typeof doc !== "object") { return { error: "that is not a JSON object" }; }
+    if (!Array.isArray(doc.vulnerabilities)) { return { error: "no vulnerabilities array, so it is not a KEV catalog" }; }
+    var usable = doc.vulnerabilities.filter(function (v) {
+      return v && v.dateAdded && v.dueDate &&
+        !isNaN(Date.parse(String(v.dateAdded))) && !isNaN(Date.parse(String(v.dueDate)));
     });
-    if (bad.length === doc.vulnerabilities.length) { return "none of the entries has a usable dateAdded and dueDate"; }
-    return bad.length ? bad.length + " entries have no usable dates and were skipped" : null;
+    if (!usable.length) { return { error: "none of the entries has a usable dateAdded and dueDate" }; }
+    return { doc: Object.assign({}, doc, { vulnerabilities: usable, count: usable.length }),
+             skipped: doc.vulnerabilities.length - usable.length };
   }
 
   function renderOwn(doc, figures, warning) {
@@ -171,20 +177,17 @@
       el.innerHTML = "<p class='proof-bad'>that is not valid JSON: " + esc(err.message) + "</p>";
       return Promise.resolve();
     }
-    var warning = validateCatalog(doc);
-    if (warning && warning.indexOf("none of the entries") === 0) {
-      el.innerHTML = "<p class='proof-bad'>" + esc(warning) + "</p>";
+    var clean = cleanCatalog(doc);
+    if (clean.error) {
+      el.innerHTML = "<p class='proof-bad'>" + esc(clean.error) + "</p>";
       return Promise.resolve();
     }
-    if (warning && warning.indexOf("no vulnerabilities") === 0) {
-      el.innerHTML = "<p class='proof-bad'>" + esc(warning) + "</p>";
-      return Promise.resolve();
-    }
+    var warning = clean.skipped ? clean.skipped + " entries had no usable dates and were left out of every figure" : null;
     var today = new Date().toISOString().slice(0, 10);
-    var figures = engineFigures(doc, today);
+    var figures = engineFigures(clean.doc, today);
     return sha256Hex(canonical(figures)).then(function (hash) {
       figures.__hash = hash;
-      renderOwn(doc, figures, warning);
+      renderOwn(clean.doc, figures, warning);
     });
   }
 
