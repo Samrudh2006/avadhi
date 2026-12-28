@@ -24,3 +24,5 @@ jobs:
         run: python3 avadhi.py report --snapshot data/kev-2026.12.23.json --out /tmp/report.json
       - name: Replay agrees with the committed report
         run: python3 avadhi.py replay
+      - name: The browser engine computes the same figures
+        run: python3 engine_check.py
