@@ -1,156 +1,151 @@
+![avadhi](docs/banner.svg)
+
 # avadhi
 
-How much time CISA actually gives you, read out of the KEV catalog as a record of
-deadlines rather than a list.
+**The KEV catalog read as deadlines, not as a list.**
 
-Every entry in the Known Exploited Vulnerabilities catalog carries the day it was
-added and the day it is due. The difference between them is the window CISA
-granted. Read all 1867 entries that way and the catalog becomes a dated history of
-policy: about six months when it started, twenty-one days for four years, fourteen
-days for a quarter, and three days since June 2026.
+1867 entries · 4 regimes · 3 dated changes · 2 engines that agree · 0 entries unaccounted for
 
-Standard library only. Python 3.9+. The catalog is a public JSON file, no key and
-no account.
+[Use it now](https://samrudh2006.github.io/avadhi/workspace.html?run=pinned) · [The page](https://samrudh2006.github.io/avadhi/) · [FACTS](FACTS.md)
 
-## What it does not share with a KEV dashboard
+---
 
-- **It measures the deadline, not the list.** Dashboards tell you what is on the
-  catalog and how many. avadhi computes `dueDate - dateAdded` for every entry, so
-  the catalog answers a question about CISA's policy instead of about the CVE feed.
-- **Every figure names the bytes it came from.** The report carries the snapshot's
-  sha256, its byte size and the catalog version, and `avadhi replay` rebuilds the
-  whole report from that file with no network and compares the hash. A number here
-  can be checked instead of believed.
-- **The vendor question is asked of the current window, not the average.** A median
-  over four years of policy hides the change; the table reports each vendor's
-  entries since June 2026 and how many of those got three days, which is where the
-  differences actually are.
-- **The regimes are dated, and noise is absorbed.** A month whose dominant window
-  differs from both neighbours is treated as noise, so only a move that stuck is
-  reported as a change. That is how 182-day and 181-day entries in 2021 do not turn
-  into a fake policy change.
+## About
 
-## Install
+CISA's Known Exploited Vulnerabilities catalog is usually read as a list: these CVEs are being exploited, patch them.
+Every entry also carries the day it was added and the day it is due, and the gap between those two dates is the window
+CISA granted. Read all 1867 entries that way and the catalog stops being a feed and becomes a record of policy.
 
-```
-git clone https://github.com/Samrudh2006/avadhi
-cd avadhi
-python3 avadhi.py --version
-```
+avadhi computes that window for every entry, groups the entries by the window they were given, and dates the months
+where the dominant window moved:
 
-## Use
+| window | entries | when it was the dominant length |
+| --- | --- | --- |
+| 181 days | 383 | 2021-11 to 2022-02 |
+| 21 days | 1,146 | 2022-03 to 2026-02 |
+| 14 days | 78 | 2026-03 to 2026-05 |
+| 3 days | 260 | 2026-06 to 2026-12 |
 
-```
-# the whole measurement
-python3 avadhi.py report
+Since June 2026 no entry has been given twenty-one days: 204 got three days and 56 got fourteen. That is the finding,
+and it is checkable against the file, not against a blog post.
 
-# just the window distribution
-python3 avadhi.py windows
+## Use it now
 
-# per-vendor windows, ten entries or more
-python3 avadhi.py vendors --min-entries 10
+| where | what it does |
+| --- | --- |
+| [workspace](https://samrudh2006.github.io/avadhi/workspace.html?run=pinned) | opens with the pinned catalog already computed. Drop your own KEV-format file, paste one, or pick a preset; every run is kept in a strip you can click back through |
+| [the page](https://samrudh2006.github.io/avadhi/) | the argument: the four mechanisms, the measurement, the regimes, the vendor table, and both engines' hashes printed side by side |
+| [FACTS](FACTS.md) | every number with the command that reproduces it |
 
-# recompute every figure from the pinned snapshot and compare
-python3 avadhi.py replay
+Nothing is uploaded. The file is read with `FileReader` and the arithmetic runs in the page.
 
-# MISP export, read back
-python3 avadhi.py misp
-```
+## Screenshots
 
-Output starts like this:
+![the landing page](docs/landing.png)
+
+*The landing page: the headline, the four regimes with the entries behind each, and the one call to action.*
+
+![the workspace](docs/workspace.png)
+
+*The workspace after "Use now": 1,867 entries, median 21 days, every window length in the catalog, the regimes, and
+the fingerprint of that computation. Runs stay in the strip at the bottom.*
+
+## How it works
 
 ```
-$ python3 avadhi.py report
-
-avadhi 1.0.0 - KEV patch windows
-catalog 2026.12.23 released 2026-12-23T17:48:01.4745Z, 1867 entries
-snapshot kev-2026.12.23.json sha256 a3f9e35384b410fa...
-
-window length (due date minus the day it was added)
-    21 days   1025   54.9%  #################################
-    14 days    305   16.3%  ##########
-   181 days    238   12.7%  ########
-     3 days    230   12.3%  #######
+                    data/kev-2026.12.23.json  (2,012,516 bytes, sha256 a3f9e353…)
+                                   |
+              +--------------------+--------------------+
+              |                                         |
+        avadhi.py                                  engine.js
+   windows, regimes, replay,                 the same arithmetic for
+   vendor stats, MISP export                  the browser, integers only
+              |                                         |
+        results/measurement.json  --------------------  hashed and compared
+              |                                         |
+     index.html + app.js                        workspace.html + workspace.js
 ```
 
-`--snapshot` takes any other copy of the catalog, so the same tool works on
-tomorrow's file and on an archived one.
+- **`avadhi.py`** is the tool: it reads a catalog, computes the window for every entry, collapses the months into
+  regimes, dates the moves, exports MISP, and can replay the whole report from a pinned file with no network.
+- **`engine.js`** is the same arithmetic written a second time for the browser. Shares are held in millionths and
+  medians in half-days, so the two implementations cannot disagree over how a float prints. Both hash the canonical
+  figures; the page prints the two hashes whether they match or not, and `engine_check.py` fails CI when they drift.
+- **`measure.py`** builds the report twice, compares the two hashes, exports MISP and reads it back, and writes
+  `results/measurement.json`, which is the only source the page renders from.
+- **`tools/stamp.py`** puts each asset's own hash in its URL, so a deploy cannot serve new HTML with a cached old
+  script. That failure happened once here and is written up in FACTS.
 
-## Two engines, one set of numbers
+## Commands
 
-The page does not display stored figures. It runs the same arithmetic in the browser
-(`engine.js`) from the catalog file and prints its canonical hash next to the hash
-`avadhi.py` wrote when the report was built. Both are on the page whether they agree
-or not, and `python3 engine_check.py` runs the same comparison in CI. The figures are
-integers only (shares in millionths, medians in half-days) so the two cannot fall out
-over how a float prints.
+```bash
+git clone https://github.com/Samrudh2006/avadhi && cd avadhi
 
-A second input ships with the tool, `data/kev-2026-only.json`, cut from the pinned
-catalog by `data/make-extract.py`. Loading it on the page gives 383 entries and a
-median of 3 days against 1867 and 21, which is the proof that the numbers are computed.
+python3 avadhi.py report                     # the full measurement
+python3 avadhi.py windows                    # just the window distribution
+python3 avadhi.py vendors --min-entries 10   # per-vendor windows since 2026-06
+python3 avadhi.py replay                     # recompute from the pinned file, compare hashes
+python3 avadhi.py misp                       # export to MISP and read it back
+python3 avadhi.py selftest                   # the date arithmetic, offline
+python3 engine_check.py                      # Python vs browser engine
+python3 measure.py                           # regenerate results/
+python3 tools/stamp.py                       # restamp the page assets
+```
+
+Standard library only, Python 3.9+. The catalog is a public file: no key, no account, no service to pay for.
 
 ## Measured
 
-From `measure.py` against the catalog published 2026-12-23 (2,012,516 bytes,
-sha256 `a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b`):
+Every figure below comes from `results/measurement.json`, produced by `measure.py` against the catalog published
+2026-12-23 (2,012,516 bytes, sha256 `a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b`).
 
-- 1867 entries; windows of 21 days on 1025 (54.9%), 14 on 305, 181 on 238, 3 on 230
-- median window 21 days, range 1 to 184
-- four regimes, three dated changes: 181 days 2021-11 to 2022-02, 21 days 2022-03 to
-  2026-02, 14 days 2026-03 to 2026-05, 3 days 2026-06 to 2026-12
-- 1861 of 1867 deadlines have passed as of 2026-12-28; six are ahead, the next on
-  2026-12-30
-- 366 entries (19.6%) are flagged as used in ransomware campaigns, and their median
-  window is 21 days, the same as everything else
-- 312 vendors; 29 have ten or more entries, and Microsoft alone has 396
-- since the three-day regime began in June 2026: 260 entries, 204 at 3 days and 56 at
-  14, none at 21; of the 21 large vendors active in that period only SolarWinds got
-  no three-day window, and Google took 14 days on 6 of its 7
-- the report built twice produces the same hash; the MISP export carries 53
-  attributes and passes 8 of 8 read-back checks
+| number | value | method |
+| --- | --- | --- |
+| entries read | 1,867 | every entry in the catalog, none skipped |
+| median window | 21 days | `dueDate - dateAdded`, median over all entries |
+| window 21 / 14 / 181 / 3 days | 1,025 / 305 / 238 / 230 | count per window length |
+| regimes | 4, three moves | dominant window per month, runs of two months or more, single-month blips absorbed |
+| entries since 2026-06 | 260 (204 at 3 days, 56 at 14, 0 at 21) | entries whose date added is on or after 2026-06-01 |
+| deadlines passed | 1,861 of 1,867 as of 2026-12-28 | due date before the run date |
+| ransomware-linked | 366 (19.6%), median window 21 | the catalog's own `knownRansomwareCampaignUse` flag |
+| vendors | 312, 29 with ten or more entries | distinct `vendorProject` |
+| MISP export | 53 attributes, 8/8 read-back checks | export written, parsed back, checked structurally |
+| report determinism | 2 builds, same hash | `measure.py` builds twice and compares |
+| engine agreement | Python and browser, same hash | `engine_check.py`, and printed on the page |
 
-The same numbers with the commands that reproduce them are in [FACTS.md](FACTS.md).
+## Tests
 
-## A caveat worth knowing before quoting a window
+| check | what it proves | result |
+| --- | --- | --- |
+| `avadhi.py selftest` | date arithmetic and the median, on known inputs | 5/5 |
+| `avadhi.py replay` | the report recomputes from the pinned file | snapshot and report hashes match |
+| `engine_check.py` | the browser engine computes the same figures as the Python | same sha256 |
+| `measure.py` | two builds agree; MISP export parses back | identical; 8/8 |
+| `tools/stamp.py --check` | the pages carry the current asset hashes | current |
 
-`dueDate - dateAdded` is the deadline CISA published, not the time an organisation
-actually had. An entry can be added months after a vulnerability became public, and
-the catalog does not record when exploitation started. A short window here means
-CISA gave little time from the day it acted, which is not the same as the exposure
-having been short.
+CI runs five of those steps on Python 3.9 and 3.12 (`.github/workflows/ci.yml`). The engine check needs node, which
+the runner has; if node is missing the check exits 2 rather than passing quietly.
 
-## Your own catalog
+## Limits, stated rather than buried
 
-The page accepts a KEV-format JSON file by drop or paste and runs the engine on it in
-the browser, with no upload. A browser cannot fetch the CISA feed directly (the feed
-carries no CORS header), so the page says that plainly and points at the file route
-rather than offering a button that fails quietly.
+- **`dueDate - dateAdded` is the deadline CISA published**, not the time an organisation actually had. An entry can be
+  added months after a vulnerability became public, and the catalog does not record when exploitation began.
+- **A regime is a change in the file, not a CISA announcement.** The tool dates where the dominant window moved. It
+  cannot tell you when or whether CISA said so.
+- **The CISA feed cannot be fetched by a browser.** It is served without an `Access-Control-Allow-Origin` header, which
+  was tested rather than assumed. The workspace takes a file or a paste and says why.
+- **Sigma is not emitted.** A catalog of deadlines produces no log line for a rule to match.
 
-## Interop
+## What next
 
-The report exports to a MISP event: one `text` attribute per top window length and
-one `vulnerability` attribute per CVE, each tagged `avadhi:window-<n>d` so an
-analyst can pivot by the deadline an entry carried. The export is parsed back and
-structurally checked before its count is published.
-
-Sigma is not emitted. A catalog of deadlines produces no log line for a rule to
-match, so a Sigma rule here would be a claim the tool cannot support.
-
-## Layout
-
-```
-avadhi.py      the tool: window arithmetic, regimes, replay, MISP export
-engine.js      the same arithmetic for the browser, hashed and compared with the Python
-engine_check.py runs that comparison on the command line, for CI
-data/make-extract.py  cuts the 2026-only extract the page uses as a second input
-measure.py     the measurement behind the published numbers
-data/          the pinned catalog snapshot (kev-2026.12.23.json)
-results/       measurement.json, misp-event.json, misp.json (the page reads these)
-index.html     the page
-app.js         renders every figure from results/
-FACTS.md       the numbers with reproducing commands
-```
+- The landing page still uses the old dark card layout while the workspace uses paper and ink. They should share one
+  theme, and that theme should not be the one the other cyber tools use.
+- A per-vendor view of the current regime only (three-day share since 2026-06), as a table with the counts behind each
+  percentage rather than a chart.
+- Watch mode: keep the last two catalog snapshots in `data/` and report what changed between them, entry by entry.
+- The deadline arithmetic on other feeds with a published due date, if one exists, to test whether the regime idea
+  generalises or is specific to KEV.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Catalog data: CISA, public domain.

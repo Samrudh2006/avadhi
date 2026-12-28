@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="avadhi - the KEV catalog read as deadlines">
+  <rect width="1200" height="280" fill="#f7f4ee"/>
+  <line x1="0" y1="279" x2="1200" y2="279" stroke="#d9d2c2"/>
+  <text x="64" y="96" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="54" fill="#16150f">avadhi</text>
+  <text x="64" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="3" fill="#7b7461">THE KEV CATALOG READ AS DEADLINES</text>
+  <text x="64" y="196" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="26" fill="#16150f">Twenty-one days was the rule. Then fourteen. Then three.</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#4a4638">
+    <text x="64" y="238">181 days · 383 entries</text>
+    <text x="300" y="238">21 days · 1,146</text>
+    <text x="470" y="238">14 days · 78</text>
+    <text x="620" y="238" fill="#c98a00">3 days · 260 · current</text>
+  </g>
+  <line x1="64" y1="214" x2="1136" y2="214" stroke="#d9d2c2"/>
+</svg>
