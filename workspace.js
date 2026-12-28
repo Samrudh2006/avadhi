@@ -132,14 +132,15 @@
     var started = performance.now();
     var today = new Date().toISOString().slice(0, 10);
     var figures = engineFigures(loaded.doc, today);
-    var elapsed = Math.round(performance.now() - started);
+    var elapsed = performance.now() - started;
+    var elapsedLabel = elapsed < 1 ? "under 1 ms" : Math.round(elapsed) + " ms";
     sha256Hex(canonical(figures)).then(function (hash) {
       var run = {
         label: loaded.label,
         figures: figures,
         hash: hash,
         at: new Date().toISOString().replace("T", " ").slice(0, 19) + "Z",
-        ms: elapsed
+        ms: elapsedLabel
       };
       runs.unshift(run);
       if (runs.length > 8) { runs.pop(); }
@@ -148,7 +149,7 @@
       btn.disabled = false;
       btn.textContent = "run the engine";
       document.getElementById("result-meta").textContent =
-        run.label + " · " + fmt(figures.catalog[2]) + " entries · " + elapsed + " ms";
+        run.label + " · " + fmt(figures.catalog[2]) + " entries · " + elapsedLabel;
     });
   }
 
