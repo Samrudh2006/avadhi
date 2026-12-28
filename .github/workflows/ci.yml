@@ -26,3 +26,5 @@ jobs:
         run: python3 avadhi.py replay
       - name: The browser engine computes the same figures
         run: python3 engine_check.py
+      - name: Asset stamps match the files
+        run: python3 tools/stamp.py --check
