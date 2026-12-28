@@ -21,7 +21,7 @@ Due date minus the day the entry was added, for every entry.
 | --- | --- | --- |
 | 21 days | 1025 | 54.9% |
 | 14 days | 305 | 16.3% |
-| 181 days | 238 | 12.8% |
+| 181 days | 238 | 12.7% |
 | 3 days | 230 | 12.3% |
 | 7 days | 20 | 1.1% |
 | 182 days | 11 | 0.6% |

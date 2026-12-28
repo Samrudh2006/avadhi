@@ -20,87 +20,87 @@
       {
         "days": 21,
         "count": 1025,
-        "share": 0.549
+        "share": 0.549009
       },
       {
         "days": 14,
         "count": 305,
-        "share": 0.1634
+        "share": 0.163364
       },
       {
         "days": 181,
         "count": 238,
-        "share": 0.1275
+        "share": 0.127477
       },
       {
         "days": 3,
         "count": 230,
-        "share": 0.1232
+        "share": 0.123192
       },
       {
         "days": 7,
         "count": 20,
-        "share": 0.0107
+        "share": 0.010712
       },
       {
         "days": 182,
         "count": 11,
-        "share": 0.0059
+        "share": 0.005892
       },
       {
         "days": 4,
         "count": 8,
-        "share": 0.0043
+        "share": 0.004285
       },
       {
         "days": 184,
         "count": 8,
-        "share": 0.0043
+        "share": 0.004285
       },
       {
         "days": 1,
         "count": 6,
-        "share": 0.0032
+        "share": 0.003214
       },
       {
         "days": 2,
         "count": 4,
-        "share": 0.0021
+        "share": 0.002142
       },
       {
         "days": 31,
         "count": 4,
-        "share": 0.0021
+        "share": 0.002142
       },
       {
         "days": 8,
         "count": 2,
-        "share": 0.0011
+        "share": 0.001071
       },
       {
         "days": 12,
         "count": 2,
-        "share": 0.0011
+        "share": 0.001071
       },
       {
         "days": 5,
         "count": 1,
-        "share": 0.0005
+        "share": 0.000536
       },
       {
         "days": 24,
         "count": 1,
-        "share": 0.0005
+        "share": 0.000536
       },
       {
         "days": 25,
         "count": 1,
-        "share": 0.0005
+        "share": 0.000536
       },
       {
         "days": 43,
         "count": 1,
-        "share": 0.0005
+        "share": 0.000536
       }
     ],
     "regimes": [
@@ -824,13 +824,13 @@
     "2025": 245,
     "2026": 383
   },
-  "report_sha256": "a4dff9b5d58731159cf99e1f682dc622784630b07ebf3a6e78c61198325891d7",
+  "report_sha256": "1d5f2995a5e3162b5d66bb6918e8c30d7f584a841ccccc69e635e1ac2787d98c",
   "measurement": {
-    "generated": "2026-12-28T03:41:01Z",
+    "generated": "2026-12-28T06:06:13Z",
     "determinism": {
       "runs": 2,
-      "first_hash": "a4dff9b5d58731159cf99e1f682dc622784630b07ebf3a6e78c61198325891d7",
-      "second_hash": "a4dff9b5d58731159cf99e1f682dc622784630b07ebf3a6e78c61198325891d7",
+      "first_hash": "1d5f2995a5e3162b5d66bb6918e8c30d7f584a841ccccc69e635e1ac2787d98c",
+      "second_hash": "1d5f2995a5e3162b5d66bb6918e8c30d7f584a841ccccc69e635e1ac2787d98c",
       "identical": true
     },
     "misp": {
@@ -877,7 +877,7 @@
       "checks_passed": 8,
       "checks_total": 8
     },
-    "elapsed_s": 0.09,
+    "elapsed_s": 0.3,
     "entries_scanned": 1867
   }
 }

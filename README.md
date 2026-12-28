@@ -65,7 +65,7 @@ snapshot kev-2026.12.23.json sha256 a3f9e35384b410fa...
 window length (due date minus the day it was added)
     21 days   1025   54.9%  #################################
     14 days    305   16.3%  ##########
-   181 days    238   12.8%  ########
+   181 days    238   12.7%  ########
      3 days    230   12.3%  #######
 ```
 

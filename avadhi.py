@@ -92,7 +92,10 @@ def window_distribution(rows):
         counts[r["window_days"]] = counts.get(r["window_days"], 0) + 1
     total = len(rows) or 1
     return [
-        {"days": days, "count": n, "share": round(n / total, 4)}
+        # Six decimals, because rounding a share to four and then printing it to
+        # one made 238/1867 show as 12.8% when it is 12.7%. Counts are exact;
+        # the share is only for reading.
+        {"days": days, "count": n, "share": round(n / total, 6)}
         for days, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
     ]
 
