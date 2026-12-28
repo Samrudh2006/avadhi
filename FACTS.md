@@ -140,8 +140,8 @@ form, so a float printing differently cannot make them disagree.
 Both hashes are printed on the page, pass or fail. The current pair:
 
 ```
-python  0f126e9a82401b65a7fa0d617ade56da4fd9c1e921837ed5191755aec9c4deb0
-browser 0f126e9a82401b65a7fa0d617ade56da4fd9c1e921837ed5191755aec9c4deb0
+python  8c47c8da2789e9fee4cb5b8d63681033024326efe850e05df408310c0a394578
+browser 8c47c8da2789e9fee4cb5b8d63681033024326efe850e05df408310c0a394578
 ```
 
 ```
@@ -166,11 +166,79 @@ side, so the numbers are demonstrably computed rather than stored:
 | entries | 1867 | 383 |
 | median window | 21 days | 3 days |
 | regimes | 4 | 3 |
-| fingerprint | 0f126e9a82401b65… | f086da2e1ccb4f00… |
+| fingerprint | 8c47c8da2789e9fe… | efbb3973ed0605da… |
 
 ```
 python3 data/make-extract.py
 python3 avadhi.py report --snapshot data/kev-2026-only.json
+```
+
+## Under load
+
+`audit.py` times the engine on the pinned catalog and on copies of it grown to
+10,000 and 50,000 entries, in both engines, median of five runs. The document is
+parsed before the clock starts, so the number is the analysis and not the JSON
+parse.
+
+| entries | document | python | browser | browser runs, ms |
+| --- | --- | --- | --- | --- |
+| 1,867 | 1.6 MB | 3.24 ms | 4.34 ms | 8.77, 10.90, 4.34, 2.80, 2.51 |
+| 10,000 | 8.6 MB | 18.01 ms | 14.17 ms | 39.45, 14.17, 14.42, 13.10, 13.35 |
+| 50,000 | 41.9 MB | 107.71 ms | 79.61 ms | 122.13, 77.87, 81.77, 77.36, 79.61 |
+
+The first browser run of each size is slower than the rest: that is the JIT
+warming up on a code path it has not run yet, which is why the table prints every
+run and not only the median. On the real catalog the whole computation is under
+5 ms, which is why the workspace can time it in the page and print "under 1 ms"
+when the clock cannot resolve it.
+
+```
+python3 audit.py
+jq '.rows' results/bench.json
+```
+
+## Under abuse
+
+A catalog is an outside file, so the parser's job is accounting: every entry in
+the document is either measured or refused with a reason, and seen = measured +
+refused in every case. Thirteen deliberately broken catalogs, run through both
+engines:
+
+| case | in file | measured | refused | accounted | both engines |
+| --- | --- | --- | --- | --- | --- |
+| clean | 3 | 3 | 0 | yes | yes |
+| missing due date | 3 | 2 | 1 | yes | yes |
+| due before added | 1 | 0 | 1 | yes | yes |
+| duplicate cveID | 2 | 1 | 1 | yes | yes |
+| date not ISO | 1 | 0 | 1 | yes | yes |
+| entry is a string | 2 | 1 | 1 | yes | yes |
+| entry is null | 2 | 1 | 1 | yes | yes |
+| missing cveID | 2 | 1 | 1 | yes | yes |
+| declared count lies (says 99999) | 2 | 2 | 0 | yes | yes |
+| empty catalog | 0 | 0 | 0 | yes | yes |
+| no list at all | none | refused | - | n/a | yes |
+| long strings (200 KB vendor) | 1 | 1 | 0 | yes | yes |
+| non-ASCII vendor | 1 | 1 | 0 | yes | yes |
+
+Two defects came out of this, both fixed the same day rather than described:
+
+1. **One bad entry aborted the whole run.** `entries()` read `v["dateAdded"]`
+   directly, so a single entry without a due date raised `KeyError` and a 1,867
+   entry catalog produced nothing. It now refuses that entry, counts it, and
+   measures the rest.
+2. **The browser engine counted garbage as data.** It took
+   `String(v.dateAdded).slice(0, 10)`, so a missing date became the string
+   "undefined", `Date.parse` returned NaN, and the row entered the distribution
+   with a NaN window. It now refuses the same entries the Python refuses, with the
+   same stated reason, and the audit fails when the two counts differ.
+
+The page's own-catalog box reports how many entries it refused and why, so a
+visitor who drops a broken file sees the count instead of a quietly smaller
+answer.
+
+```
+python3 audit.py --check          # exits non-zero if any case fails to account
+jq '.cases[] | {case, accounted, engines_agree}' results/hostile.json
 ```
 
 ## Asset stamps

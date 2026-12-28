@@ -73,6 +73,9 @@ the fingerprint of that computation. Runs stay in the strip at the bottom.*
   figures; the page prints the two hashes whether they match or not, and `engine_check.py` fails CI when they drift.
 - **`measure.py`** builds the report twice, compares the two hashes, exports MISP and reads it back, and writes
   `results/measurement.json`, which is the only source the page renders from.
+- **`audit.py`** times the engine at 1,867, 10,000 and 50,000 entries in both implementations, and runs thirteen
+  deliberately broken catalogs through both to prove the accounting rule: seen = measured + refused. Two real defects
+  came out of it, both fixed and written up in FACTS.
 - **`tools/stamp.py`** puts each asset's own hash in its URL, so a deploy cannot serve new HTML with a cached old
   script. That failure happened once here and is written up in FACTS.
 
@@ -89,6 +92,7 @@ python3 avadhi.py misp                       # export to MISP and read it back
 python3 avadhi.py selftest                   # the date arithmetic, offline
 python3 engine_check.py                      # Python vs browser engine
 python3 measure.py                           # regenerate results/
+python3 audit.py --check                     # scale timings and thirteen broken catalogs
 python3 tools/stamp.py                       # restamp the page assets
 ```
 
@@ -101,7 +105,7 @@ Every figure below comes from `results/measurement.json`, produced by `measure.p
 
 | number | value | method |
 | --- | --- | --- |
-| entries read | 1,867 | every entry in the catalog, none skipped |
+| entries read | 1,867 | every entry in the catalog, none skipped; the parser also reports entries it refuses, so the count cannot hide one |
 | median window | 21 days | `dueDate - dateAdded`, median over all entries |
 | window 21 / 14 / 181 / 3 days | 1,025 / 305 / 238 / 230 | count per window length |
 | regimes | 4, three moves | dominant window per month, runs of two months or more, single-month blips absorbed |

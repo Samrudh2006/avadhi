@@ -35,7 +35,8 @@
       <li><a href="#vendors"><span>09</span>Who gets the time</a></li>
       <li><a href="#ransom"><span>10</span>Ransomware</a></li>
       <li><a href="#interop"><span>11</span>Interop</a></li>
-      <li><a href="#run"><span>12</span>Run it</a></li>
+      <li><a href="#load"><span>12</span>Under load</a></li>
+      <li><a href="#run"><span>13</span>Run it</a></li>
     </ol>
   </aside>
 
@@ -204,8 +205,29 @@
       <div class="table-wrap"><table class="findings-table" id="misp-table"></table></div>
     </section>
 
+    <section id="load">
+      <div class="sec-head"><span class="sec-n">12</span><h2>Under load, and under abuse</h2></div>
+      <p class="sub">
+        Two questions a page that computes in your browser has to answer with numbers. What happens when the
+        catalog is far larger than CISA's? And what happens when the file is wrong, since a catalog is an outside
+        file? Both are measured by <code>audit.py</code> into <code>results/bench.json</code> and
+        <code>results/hostile.json</code>, and everything below is rendered from those two files.
+      </p>
+      <div class="table-wrap"><table class="findings-table" id="bench"></table></div>
+      <p class="mech-note" id="bench-note"></p>
+
+      <p class="sub" style="margin-top:26px">
+        The rule on a broken file is accounting rather than robustness for its own sake: every entry in the
+        document is either measured or refused with a reason, so seen = measured + refused, and a count of
+        "1867 entries" means 1867 entries were looked at. Thirteen deliberately broken catalogs, through both
+        engines:
+      </p>
+      <div class="table-wrap"><table class="findings-table" id="hostile"></table></div>
+      <p class="mech-note" id="hostile-note"></p>
+    </section>
+
     <section id="run">
-      <div class="sec-head"><span class="sec-n">12</span><h2>Run it</h2></div>
+      <div class="sec-head"><span class="sec-n">13</span><h2>Run it</h2></div>
       <pre class="code">git clone https://github.com/Samrudh2006/avadhi
 cd avadhi
 
@@ -222,7 +244,10 @@ python3 avadhi.py vendors --min-entries 10
 python3 avadhi.py replay
 
 # MISP export, read back
-python3 avadhi.py misp</pre>
+python3 avadhi.py misp
+
+# how it behaves at 50,000 entries and on thirteen broken catalogs
+python3 audit.py --check</pre>
       <p class="sub">Python 3.9+ and the standard library only. The catalog is a public file, no key and no account.</p>
     </section>
 
@@ -244,7 +269,7 @@ python3 avadhi.py misp</pre>
   </div>
 </footer>
 
-<script src="engine.js?v=83d942b1"></script>
-<script src="app.js?v=0b3cc597"></script>
+<script src="engine.js?v=bddc113a"></script>
+<script src="app.js?v=b2425efa"></script>
 </body>
 </html>

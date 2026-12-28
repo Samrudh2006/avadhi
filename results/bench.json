@@ -1,0 +1,68 @@
+{
+  "generated": "2026-12-28T17:47:32Z",
+  "method": "engine_figures() timed in-process with time.perf_counter for the Python engine, and inside node with process.hrtime.bigint for the browser engine, on the same parsed document, median of 5 runs. The document is the pinned catalog for 1867 entries and the pinned catalog repeated with unique CVE ids and shifted dates for the larger sizes.",
+  "runs": 5,
+  "as_of": "2026-12-28",
+  "rows": [
+    {
+      "entries": 1867,
+      "bytes": 1636794,
+      "python_ms": 3.24,
+      "python_ms_runs": [
+        3.51,
+        3.31,
+        3.22,
+        3.24,
+        3.2
+      ],
+      "browser_ms": 4.34,
+      "browser_ms_runs": [
+        8.77,
+        10.9,
+        4.34,
+        2.8,
+        2.51
+      ]
+    },
+    {
+      "entries": 10000,
+      "bytes": 8987747,
+      "python_ms": 18.01,
+      "python_ms_runs": [
+        18.1,
+        18.21,
+        18.01,
+        17.75,
+        17.85
+      ],
+      "browser_ms": 14.17,
+      "browser_ms_runs": [
+        39.45,
+        14.17,
+        14.42,
+        13.1,
+        13.35
+      ]
+    },
+    {
+      "entries": 50000,
+      "bytes": 43986615,
+      "python_ms": 107.71,
+      "python_ms_runs": [
+        110.77,
+        108.91,
+        107.71,
+        105.3,
+        104.06
+      ],
+      "browser_ms": 79.61,
+      "browser_ms_runs": [
+        122.13,
+        77.87,
+        81.77,
+        77.36,
+        79.61
+      ]
+    }
+  ]
+}

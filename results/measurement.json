@@ -7,7 +7,10 @@
     "version": "2026.12.23",
     "released": "2026-12-23T17:48:01.4745Z",
     "count": 1867,
-    "entries_read": 1867
+    "entries_read": 1867,
+    "entries_seen": 1867,
+    "rejected": 0,
+    "rejected_by_reason": {}
   },
   "snapshot": {
     "file": "kev-2026.12.23.json",
@@ -923,17 +926,17 @@
     "2026": 383
   },
   "engine": {
-    "sha256": "0f126e9a82401b65a7fa0d617ade56da4fd9c1e921837ed5191755aec9c4deb0",
+    "sha256": "8c47c8da2789e9fee4cb5b8d63681033024326efe850e05df408310c0a394578",
     "as_of": "2026-12-28",
     "note": "sha256 of the canonical integer-only figures, so a second implementation can prove it computed the same numbers"
   },
-  "report_sha256": "9a720eed65d859e7a67eaabbe3f267a251fb177a030f6f833d276d78883c9a00",
+  "report_sha256": "3067fc528574d5cad0fc23734ea00f9c26a7c0c25c0da0fb657622e1c6903e4d",
   "measurement": {
-    "generated": "2026-12-28T17:22:20Z",
+    "generated": "2026-12-28T17:47:03Z",
     "determinism": {
       "runs": 2,
-      "first_hash": "9a720eed65d859e7a67eaabbe3f267a251fb177a030f6f833d276d78883c9a00",
-      "second_hash": "9a720eed65d859e7a67eaabbe3f267a251fb177a030f6f833d276d78883c9a00",
+      "first_hash": "3067fc528574d5cad0fc23734ea00f9c26a7c0c25c0da0fb657622e1c6903e4d",
+      "second_hash": "3067fc528574d5cad0fc23734ea00f9c26a7c0c25c0da0fb657622e1c6903e4d",
       "identical": true
     },
     "misp": {
@@ -980,7 +983,7 @@
       "checks_passed": 8,
       "checks_total": 8
     },
-    "elapsed_s": 0.09,
+    "elapsed_s": 0.1,
     "entries_scanned": 1867
   }
 }

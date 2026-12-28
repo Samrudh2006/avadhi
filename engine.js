@@ -29,18 +29,57 @@ function countBy(list, key) {
   return out;
 }
 
-function rowsFromCatalog(doc) {
-  return (doc.vulnerabilities || []).map(function (v) {
-    var added = String(v.dateAdded).slice(0, 10);
-    var due = String(v.dueDate).slice(0, 10);
-    return {
-      vendor: v.vendorProject || "",
+// A date field, or null when it is not an ISO day. Same rule as avadhi.iso_day:
+// the two engines have to refuse the same entries or their hashes drift.
+function isoDay(value) {
+  if (typeof value !== "string") return null;
+  var s = value.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  return isNaN(Date.parse(s + "T00:00:00Z")) ? null : s;
+}
+
+// Every entry in the document, split into the ones this engine can measure and
+// the ones it cannot, each with the reason. seen === rows + rejected, always: a
+// catalog with one broken entry must not take the page down, and must not have
+// that entry vanish from the count either.
+function classifyCatalog(doc) {
+  if (!doc || typeof doc !== "object" || !Array.isArray(doc.vulnerabilities)) {
+    // same refusal, same words, as avadhi.classify: the audit compares the two
+    throw new Error("catalog has no vulnerabilities list");
+  }
+  var list = doc.vulnerabilities;
+  var rows = [], rejected = [], seen = {};
+  list.forEach(function (v, index) {
+    var cve = (v && typeof v === "object") ? v.cveID : null;
+    var reason = null, added = null, due = null;
+    if (!v || typeof v !== "object") reason = "entry is not an object";
+    else if (typeof cve !== "string" || !cve.trim()) reason = "missing cveID";
+    else {
+      added = isoDay(v.dateAdded);
+      due = isoDay(v.dueDate);
+      if (!added) reason = "date field is not an ISO date";
+      else if (!due) reason = "date field is not an ISO date";
+      else if (Date.parse(due) < Date.parse(added)) reason = "due date is before the date added";
+      else if (seen[cve]) reason = "duplicate cveID";
+    }
+    if (reason) {
+      rejected.push({ index: index, cve: typeof cve === "string" ? cve : null, reason: reason });
+      return;
+    }
+    seen[cve] = true;
+    rows.push({
+      vendor: typeof v.vendorProject === "string" ? v.vendorProject : "",
       added: added,
       due: due,
       days: dayDiff(added, due),
       ransomware: v.knownRansomwareCampaignUse === "Known"
-    };
+    });
   });
+  return { rows: rows, rejected: rejected, seen: list.length };
+}
+
+function rowsFromCatalog(doc) {
+  return classifyCatalog(doc).rows;
 }
 
 function dominantByMonth(rows) {
@@ -83,7 +122,8 @@ function regimeRuns(monthly) {
 }
 
 function engineFigures(doc, asOf) {
-  var rows = rowsFromCatalog(doc);
+  var split = classifyCatalog(doc);
+  var rows = split.rows;
   var total = rows.length || 1;
   var counts = countBy(rows, function (r) { return r.days; });
   var dist = Object.keys(counts).map(function (d) {
@@ -114,12 +154,12 @@ function engineFigures(doc, asOf) {
   }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
 
   return {
-    catalog: [doc.catalogVersion, doc.count, rows.length],
+    catalog: [doc.catalogVersion, doc.count, rows.length, split.rejected.length],
     window: {
       distribution: dist,
       median_x2: medianX2(rows.map(function (r) { return r.days; })),
-      min: Math.min.apply(null, rows.map(function (r) { return r.days; })),
-      max: Math.max.apply(null, rows.map(function (r) { return r.days; }))
+      min: rows.length ? Math.min.apply(null, rows.map(function (r) { return r.days; })) : 0,
+      max: rows.length ? Math.max.apply(null, rows.map(function (r) { return r.days; })) : 0
     },
     regimes: runs.map(function (r) { return [r.days, r.from, r.to, r.months, r.entries]; }),
     changes: changes,
@@ -162,5 +202,5 @@ function canonical(value) {
 
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { engineFigures: engineFigures, canonical: canonical, rowsFromCatalog: rowsFromCatalog, medianX2: medianX2 };
+  module.exports = { engineFigures: engineFigures, canonical: canonical, rowsFromCatalog: rowsFromCatalog, classifyCatalog: classifyCatalog, medianX2: medianX2 };
 }

@@ -29,15 +29,18 @@
   function cleanCatalog(doc) {
     if (!doc || typeof doc !== "object") { return { error: "that is not a JSON object" }; }
     if (!Array.isArray(doc.vulnerabilities)) { return { error: "no vulnerabilities array, so it is not a KEV catalog" }; }
-    var usable = doc.vulnerabilities.filter(function (v) {
-      return v && v.dateAdded && v.dueDate &&
-        !isNaN(Date.parse(String(v.dateAdded))) && !isNaN(Date.parse(String(v.dueDate)));
-    });
-    if (!usable.length) { return { error: "none of the entries has a usable dateAdded and dueDate" }; }
-    return {
-      doc: Object.assign({}, doc, { vulnerabilities: usable, count: usable.length }),
-      skipped: doc.vulnerabilities.length - usable.length
-    };
+    var split;
+    try {
+      split = classifyCatalog(doc);
+    } catch (err) {
+      return { error: err.message };
+    }
+    if (!split.rows.length) {
+      return { error: split.rejected.length
+        ? "no usable entries: " + split.rejected.length + " refused, first reason: " + split.rejected[0].reason
+        : "the catalog is empty" };
+    }
+    return { doc: doc, rejected: split.rejected };
   }
 
   function accept(text, label) {
@@ -55,9 +58,9 @@
       document.getElementById("run").disabled = true;
       return;
     }
-    loaded = { label: label, doc: clean.doc, skipped: clean.skipped, bytes: text.length };
-    setStatus(label + " loaded · " + clean.doc.count + " usable entries" +
-      (clean.skipped ? " · " + clean.skipped + " left out (no usable dates)" : ""), false);
+    loaded = { label: label, doc: clean.doc, rejected: clean.rejected, bytes: text.length };
+    setStatus(label + " loaded · " + (clean.doc.vulnerabilities.length - clean.rejected.length) + " usable entries" +
+      (clean.rejected.length ? " · " + clean.rejected.length + " refused (" + clean.rejected[0].reason + ")" : ""), false);
     document.getElementById("run").disabled = false;
   }
 
@@ -65,6 +68,12 @@
     var reader = new FileReader();
     reader.onload = function () { accept(String(reader.result), file.name); };
     reader.readAsText(file);
+  }
+
+  function reasons(rejected) {
+    var counts = {};
+    rejected.forEach(function (r) { counts[r.reason] = (counts[r.reason] || 0) + 1; });
+    return Object.keys(counts).map(function (k) { return k + " (" + counts[k] + ")"; }).join(", ");
   }
 
   function fmt(n) {
@@ -95,6 +104,10 @@
       "<h3>Regimes</h3>" +
       "<table class='t'><thead><tr><th class='num'>window</th><th>dominant from</th><th class='num'>months</th><th class='num'>entries</th></tr></thead><tbody>" +
         regimes + "</tbody></table>" +
+      (run.rejected && run.rejected.length
+        ? "<p class='note note-refused'>" + run.rejected.length + " entries in this file were refused, so they are in no figure above: " +
+          esc(reasons(run.rejected)) + "</p>"
+        : "") +
       "<p class='finger'>fingerprint <code>" + esc(run.hash) + "</code></p>" +
       "<p class='note'>Computed in this browser from " + esc(run.label) + " at " + esc(run.at) +
         ". Nothing was uploaded.</p>";
@@ -140,7 +153,8 @@
         figures: figures,
         hash: hash,
         at: new Date().toISOString().replace("T", " ").slice(0, 19) + "Z",
-        ms: elapsedLabel
+        ms: elapsedLabel,
+        rejected: loaded.rejected || []
       };
       runs.unshift(run);
       if (runs.length > 8) { runs.pop(); }

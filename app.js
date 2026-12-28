@@ -19,7 +19,9 @@
   // different object, and the hash check proves the object it got is the one
   // that belongs to this build. On 2026-12-28 the edge served the previous
   // deploy's results for about a minute while the page was already new.
-  var DATA_SHA256 = "5672d6471e1767eb9d2a4c2b11dc264ed284465cc1885bc6e75ebed40156318a";
+  var DATA_SHA256 = "dc1c5247c76eec48506c516236abbc7c21269fc3c9289a0073347f2f1bdbf5a3";
+  var BENCH_SHA256 = "ebb93bfe6d2ef2883364e5e75b7d5c7acabf31aee19e14efb4209dbd07e6fa47";
+  var HOSTILE_SHA256 = "57bff9e44e9cf684176e3701bfdc305c96d702b5c577d326bf78ebf7e7c9c527";
   var MISP_SHA256 = "f146e1f37e83d2cd6686dcda1271fa5599cdf0502600c8a078f9885be9948d83";
 
   function sha256Hex(text) {
@@ -138,16 +140,27 @@
     // file was run through it.
     if (!doc || typeof doc !== "object") { return { error: "that is not a JSON object" }; }
     if (!Array.isArray(doc.vulnerabilities)) { return { error: "no vulnerabilities array, so it is not a KEV catalog" }; }
-    var usable = doc.vulnerabilities.filter(function (v) {
-      return v && v.dateAdded && v.dueDate &&
-        !isNaN(Date.parse(String(v.dateAdded))) && !isNaN(Date.parse(String(v.dueDate)));
-    });
-    if (!usable.length) { return { error: "none of the entries has a usable dateAdded and dueDate" }; }
-    return { doc: Object.assign({}, doc, { vulnerabilities: usable, count: usable.length }),
-             skipped: doc.vulnerabilities.length - usable.length };
+    var split;
+    try {
+      split = classifyCatalog(doc);
+    } catch (err) {
+      return { error: err.message };
+    }
+    if (!split.rows.length) {
+      return { error: split.rejected.length
+        ? "no usable entries: " + split.rejected.length + " refused, first reason: " + split.rejected[0].reason
+        : "the catalog is empty" };
+    }
+    return { doc: doc, rejected: split.rejected };
   }
 
-  function renderOwn(doc, figures, warning) {
+  function reasonsOf(rejected) {
+    var counts = {};
+    rejected.forEach(function (r) { counts[r.reason] = (counts[r.reason] || 0) + 1; });
+    return Object.keys(counts).map(function (k) { return k + " (" + counts[k] + ")"; }).join(", ");
+  }
+
+  function renderOwn(doc, figures, warning, rejected) {
     var el = document.getElementById("own-result");
     var dist = figures.window.distribution.slice(0, 5).map(function (b) {
       return b[0] + "d " + b[1] + " (" + (b[2] / 10000).toFixed(1) + "%)";
@@ -164,6 +177,10 @@
       "<p class='proof-line'><span class='proof-label'>since 2026-06</span><code>" + figures.since.entries + " entries, " +
       figures.since.three_day + " at 3 days</code></p>" +
       "<p class='proof-line'><span class='proof-label'>fingerprint</span><code>" + esc(figures.__hash || "") + "</code></p>" +
+      (rejected && rejected.length
+        ? "<p class='proof-line'><span class='proof-label'>refused</span><code>" + rejected.length + " entries, in no figure above: " +
+          esc(reasonsOf(rejected)) + "</code></p>"
+        : "") +
       (warning ? "<p class='mech-note'>" + esc(warning) + "</p>" : "") +
       "<p class='mech-note'>Computed in this page. Your file was not uploaded anywhere.</p>";
   }
@@ -182,12 +199,12 @@
       el.innerHTML = "<p class='proof-bad'>" + esc(clean.error) + "</p>";
       return Promise.resolve();
     }
-    var warning = clean.skipped ? clean.skipped + " entries had no usable dates and were left out of every figure" : null;
+    var warning = null;
     var today = new Date().toISOString().slice(0, 10);
     var figures = engineFigures(clean.doc, today);
     return sha256Hex(canonical(figures)).then(function (hash) {
       figures.__hash = hash;
-      renderOwn(clean.doc, figures, warning);
+      renderOwn(clean.doc, figures, warning, clean.rejected);
     });
   }
 
@@ -359,6 +376,64 @@
       "<tr><td class='id'>attributes</td><td class='num'>" + misp.attributes + " (" + esc(types) + ")</td></tr>" +
       rows;
   }
+
+
+  function renderBench(b) {
+    var el = document.getElementById("bench");
+    if (!el) { return; }
+    var rows = b.rows.map(function (r) {
+      return "<tr><td class='id'>" + r.entries.toLocaleString() + "</td>" +
+        "<td class='num'>" + (r.bytes / 1048576).toFixed(1) + " MB</td>" +
+        "<td class='num'>" + r.python_ms.toFixed(2) + " ms</td>" +
+        "<td class='num'>" + (r.browser_ms == null ? "not measured" : r.browser_ms.toFixed(2) + " ms") + "</td>" +
+        "<td class='num'>" + (r.browser_ms_runs ? r.browser_ms_runs.map(function (x) { return x.toFixed(1); }).join(", ") : "") + "</td></tr>";
+    }).join("");
+    el.innerHTML = "<tr><th>Entries</th><th class='num'>Document</th><th class='num'>Python</th>" +
+      "<th class='num'>Browser</th><th class='num'>Browser runs, ms</th></tr>" + rows;
+    var note = document.getElementById("bench-note");
+    if (note) {
+      note.innerHTML = esc(b.method) + " Timed " + esc(b.generated) + " on this machine, not on yours: " +
+        "your browser will differ by whatever your processor is.";
+    }
+  }
+
+  function renderHostile(h) {
+    var el = document.getElementById("hostile");
+    if (!el) { return; }
+    var rows = h.cases.map(function (c) {
+      var py = c.python || {};
+      return "<tr><td class='id'>" + esc(c.case) + "</td>" +
+        "<td>" + esc(c.note) + "</td>" +
+        "<td class='num'>" + (c.entries_in_file == null ? "no list" : c.entries_in_file) + "</td>" +
+        "<td class='num'>" + (py.error ? "refused" : py.accepted) + "</td>" +
+        "<td class='num'>" + (py.error ? "-" : py.rejected) + "</td>" +
+        "<td class='num'>" + (c.accounted === null ? "-" : (c.accounted ? "yes" : "NO")) + "</td>" +
+        "<td class='num'>" + (c.engines_agree === null ? "-" : (c.engines_agree ? "yes" : "NO")) + "</td></tr>";
+    }).join("");
+    el.innerHTML = "<tr><th>Case</th><th>What it tests</th><th class='num'>In file</th><th class='num'>Measured</th>" +
+      "<th class='num'>Refused</th><th class='num'>Accounted</th><th class='num'>Both engines</th></tr>" + rows;
+    var note = document.getElementById("hostile-note");
+    if (note) {
+      var accounted = h.cases.filter(function (c) { return c.accounted === true; }).length;
+      var agree = h.cases.filter(function (c) { return c.engines_agree === true; }).length;
+      note.innerHTML = accounted + " of " + h.cases.length + " cases account for every entry, and the two engines " +
+        "produce the same counts in " + agree + " of " + h.cases.length + ". " + esc(h.method);
+    }
+  }
+
+  getVerified("results/bench.json", BENCH_SHA256)
+    .then(function (b) { renderBench(b.body); })
+    .catch(function (err) {
+      var el = document.getElementById("bench");
+      if (el) { el.innerHTML = "<tr><td>could not load results/bench.json: " + esc(err.message) + "</td></tr>"; }
+    });
+
+  getVerified("results/hostile.json", HOSTILE_SHA256)
+    .then(function (h) { renderHostile(h.body); })
+    .catch(function (err) {
+      var el = document.getElementById("hostile");
+      if (el) { el.innerHTML = "<tr><td>could not load results/hostile.json: " + esc(err.message) + "</td></tr>"; }
+    });
 
   var loaded = {};
 

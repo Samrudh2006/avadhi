@@ -1,0 +1,353 @@
+{
+  "generated": "2026-12-28T17:47:32Z",
+  "method": "Every case is a catalog document built in audit.py and run through both engines: avadhi.classify for Python, engine.classifyCatalog in node for the browser. accounted means accepted + rejected equals the number of entries in the file. engines_agree means the two produced the same accepted and rejected counts.",
+  "cases": [
+    {
+      "case": "clean",
+      "note": "three good entries, nothing wrong",
+      "entries_in_file": 3,
+      "declared_count": 3,
+      "python": {
+        "accepted": 3,
+        "rejected": 0,
+        "reasons": [],
+        "ms": 0.11
+      },
+      "browser": {
+        "accepted": 3,
+        "rejected": 0,
+        "reasons": [],
+        "catalog": [
+          "t",
+          3,
+          3,
+          0
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "missing due date",
+      "note": "one entry has no dueDate; the other two must still be measured",
+      "entries_in_file": 3,
+      "declared_count": 3,
+      "python": {
+        "accepted": 2,
+        "rejected": 1,
+        "reasons": [
+          "date field is not an ISO date"
+        ],
+        "ms": 0.02
+      },
+      "browser": {
+        "accepted": 2,
+        "rejected": 1,
+        "reasons": [
+          "date field is not an ISO date"
+        ],
+        "catalog": [
+          "t",
+          3,
+          2,
+          1
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "due before added",
+      "note": "a window of minus four days is not a window",
+      "entries_in_file": 1,
+      "declared_count": 1,
+      "python": {
+        "accepted": 0,
+        "rejected": 1,
+        "reasons": [
+          "due date is before the date added"
+        ],
+        "ms": 0.01
+      },
+      "browser": {
+        "accepted": 0,
+        "rejected": 1,
+        "reasons": [
+          "due date is before the date added"
+        ],
+        "catalog": [
+          "t",
+          1,
+          0,
+          1
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "duplicate cveID",
+      "note": "the same CVE twice would double its weight in every share",
+      "entries_in_file": 2,
+      "declared_count": 2,
+      "python": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "duplicate cveID"
+        ],
+        "ms": 0.02
+      },
+      "browser": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "duplicate cveID"
+        ],
+        "catalog": [
+          "t",
+          2,
+          1,
+          1
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "date not ISO",
+      "note": "05/01/2026 is a date to a person and a refusal to this parser",
+      "entries_in_file": 1,
+      "declared_count": 1,
+      "python": {
+        "accepted": 0,
+        "rejected": 1,
+        "reasons": [
+          "date field is not an ISO date"
+        ],
+        "ms": 0.01
+      },
+      "browser": {
+        "accepted": 0,
+        "rejected": 1,
+        "reasons": [
+          "date field is not an ISO date"
+        ],
+        "catalog": [
+          "t",
+          1,
+          0,
+          1
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "entry is a string",
+      "note": "the list holds something that is not an object",
+      "entries_in_file": 2,
+      "declared_count": 2,
+      "python": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "entry is not an object"
+        ],
+        "ms": 0.02
+      },
+      "browser": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "entry is not an object"
+        ],
+        "catalog": [
+          "t",
+          2,
+          1,
+          1
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "entry is null",
+      "note": "the list holds a null",
+      "entries_in_file": 2,
+      "declared_count": 2,
+      "python": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "entry is not an object"
+        ],
+        "ms": 0.01
+      },
+      "browser": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "entry is not an object"
+        ],
+        "catalog": [
+          "t",
+          2,
+          1,
+          1
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "missing cveID",
+      "note": "an entry with no id cannot be cited, so it is not counted",
+      "entries_in_file": 2,
+      "declared_count": 2,
+      "python": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "missing cveID"
+        ],
+        "ms": 0.01
+      },
+      "browser": {
+        "accepted": 1,
+        "rejected": 1,
+        "reasons": [
+          "missing cveID"
+        ],
+        "catalog": [
+          "t",
+          2,
+          1,
+          1
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "declared count lies",
+      "note": "count says 99999 and the list holds 2: the tool counts the list",
+      "entries_in_file": 2,
+      "declared_count": 99999,
+      "python": {
+        "accepted": 2,
+        "rejected": 0,
+        "reasons": [],
+        "ms": 0.02
+      },
+      "browser": {
+        "accepted": 2,
+        "rejected": 0,
+        "reasons": [],
+        "catalog": [
+          "t",
+          99999,
+          2,
+          0
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "empty catalog",
+      "note": "an empty list is not an error, it is an empty answer",
+      "entries_in_file": 0,
+      "declared_count": 0,
+      "python": {
+        "accepted": 0,
+        "rejected": 0,
+        "reasons": [],
+        "ms": 0.01
+      },
+      "browser": {
+        "accepted": 0,
+        "rejected": 0,
+        "reasons": [],
+        "catalog": [
+          "t",
+          0,
+          0,
+          0
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "no list at all",
+      "note": "the document is not a catalog; both engines must refuse it",
+      "entries_in_file": null,
+      "declared_count": 0,
+      "python": {
+        "error": "catalog has no vulnerabilities list",
+        "accepted": null,
+        "rejected": null,
+        "reasons": []
+      },
+      "browser": {
+        "error": "catalog has no vulnerabilities list"
+      },
+      "engines_agree": true,
+      "accounted": null
+    },
+    {
+      "case": "long strings",
+      "note": "a 200 KB vendor name must not break anything",
+      "entries_in_file": 1,
+      "declared_count": 1,
+      "python": {
+        "accepted": 1,
+        "rejected": 0,
+        "reasons": [],
+        "ms": 0.14
+      },
+      "browser": {
+        "accepted": 1,
+        "rejected": 0,
+        "reasons": [],
+        "catalog": [
+          "t",
+          1,
+          1,
+          0
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    },
+    {
+      "case": "non-ASCII vendor",
+      "note": "vendors are not all ASCII",
+      "entries_in_file": 1,
+      "declared_count": 1,
+      "python": {
+        "accepted": 1,
+        "rejected": 0,
+        "reasons": [],
+        "ms": 0.01
+      },
+      "browser": {
+        "accepted": 1,
+        "rejected": 0,
+        "reasons": [],
+        "catalog": [
+          "t",
+          1,
+          1,
+          0
+        ]
+      },
+      "engines_agree": true,
+      "accounted": true
+    }
+  ],
+  "all_accounted": true,
+  "all_agree": true
+}

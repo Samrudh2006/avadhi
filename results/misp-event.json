@@ -1,13 +1,13 @@
 {
   "Event": {
-    "uuid": "568beb6d-3a89-4604-a6c4-d2843e69d7c6",
+    "uuid": "baa70071-8a4c-476c-a80f-43f7785e767c",
     "info": "avadhi KEV patch windows, catalog 2026.12.23",
     "distribution": "0",
     "threat_level_id": "3",
     "analysis": "2",
     "Attribute": [
       {
-        "uuid": "82b26c7a-cdee-4214-903a-87721cfa10a2",
+        "uuid": "8eeb50d0-fb04-481d-b212-2971faf9240c",
         "category": "Vulnerability",
         "type": "text",
         "value": "KEV window 21 days on 1025 entries",
@@ -23,7 +23,7 @@
         ]
       },
       {
-        "uuid": "83b97e63-e6c6-40c4-9582-b04763bb7a98",
+        "uuid": "4c397281-a6cf-45f7-a3a7-27feb01559a8",
         "category": "Vulnerability",
         "type": "text",
         "value": "KEV window 14 days on 305 entries",
@@ -39,7 +39,7 @@
         ]
       },
       {
-        "uuid": "faa9665b-9759-4655-b70f-556af6bd864f",
+        "uuid": "606e84c1-0f7f-422c-a7ed-7e788be4d71d",
         "category": "Vulnerability",
         "type": "text",
         "value": "KEV window 181 days on 238 entries",
@@ -55,7 +55,7 @@
         ]
       },
       {
-        "uuid": "cbd4558b-1661-45d3-b200-5bc2f44d92b3",
+        "uuid": "5754edac-4a23-41c9-8df0-17b5517ed795",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-156442",
@@ -71,7 +71,7 @@
         ]
       },
       {
-        "uuid": "edd173c2-ed41-4426-9b5a-b9e1069b4f29",
+        "uuid": "314f8782-bcc9-4f22-8be7-ac49a1c0ccd8",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-156441",
@@ -87,7 +87,7 @@
         ]
       },
       {
-        "uuid": "95090b61-fe1c-4e20-b5c6-6ef7e4a29009",
+        "uuid": "dde97312-d9aa-4f17-8ad5-41c65c9ba4a7",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-125615",
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "uuid": "e4c20bb0-4470-4579-8ec1-9a4f88c9ad9e",
+        "uuid": "17864b96-8bed-4357-974e-2f49e77a0afc",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-144980",
@@ -119,7 +119,7 @@
         ]
       },
       {
-        "uuid": "e47c5c66-dac6-49f9-a445-11879ffa7a03",
+        "uuid": "eea6972a-3da9-46b3-bc61-26b2f23c54f2",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-138442",
@@ -135,7 +135,7 @@
         ]
       },
       {
-        "uuid": "fb1fdb00-fa75-4023-b061-307508ac5f68",
+        "uuid": "7582faa0-dcec-4857-886d-0c72c34b9f73",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-145459",
@@ -151,7 +151,7 @@
         ]
       },
       {
-        "uuid": "6ffe477c-f48e-4f1a-9659-d5c774591cf8",
+        "uuid": "91de0a09-2817-498f-881d-bdcfffd94aa3",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-152070",
@@ -167,7 +167,7 @@
         ]
       },
       {
-        "uuid": "c7cd32cd-d187-46ef-997f-0d156e1da1f8",
+        "uuid": "0d527c6c-93b2-4e11-bb58-7f8b593784f3",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-152079",
@@ -183,7 +183,7 @@
         ]
       },
       {
-        "uuid": "b46f030d-93e4-49d5-b85d-a3ba2e641819",
+        "uuid": "ac38c5a8-6149-4e3a-b8b5-6ff421b45aa4",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-146888",
@@ -199,7 +199,7 @@
         ]
       },
       {
-        "uuid": "3a333fff-5e99-49ec-b0fb-1c9006ad0801",
+        "uuid": "3ae4b239-59c6-449e-a1ef-cbae89a1aa6c",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-146879",
@@ -215,7 +215,7 @@
         ]
       },
       {
-        "uuid": "506cd8eb-853d-4e54-9d2d-98c6cdf34c09",
+        "uuid": "fb403028-a625-4807-a0ae-af498c3eccac",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-146868",
@@ -231,7 +231,7 @@
         ]
       },
       {
-        "uuid": "1de94868-a6f1-4cac-aac6-d5ba0522e8bf",
+        "uuid": "ba892e27-0c0d-4e69-8bac-0d095c189262",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-146859",
@@ -247,7 +247,7 @@
         ]
       },
       {
-        "uuid": "a378ef81-7f83-49bc-98bf-5e5caa3e6f4b",
+        "uuid": "27d33d3e-a44e-4b1c-9240-3b7ad2ac0aad",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-146857",
@@ -263,7 +263,7 @@
         ]
       },
       {
-        "uuid": "9052b83c-80d7-4906-80b6-6dfe79165ba8",
+        "uuid": "9df5ef20-07ad-4b1c-a541-f366d8ba1cd4",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-155117",
@@ -279,7 +279,7 @@
         ]
       },
       {
-        "uuid": "e430abe7-18df-4b07-87e0-5bf0dbd48760",
+        "uuid": "838cd818-7b98-4f57-a9fd-90bbe485ea96",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-155111",
@@ -295,7 +295,7 @@
         ]
       },
       {
-        "uuid": "3375d441-f4cb-40ba-afac-0761917b0825",
+        "uuid": "f621f001-64d9-49d2-8d95-34c01abc0f02",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-155112",
@@ -311,7 +311,7 @@
         ]
       },
       {
-        "uuid": "ad720ac3-abbc-4ae6-a8d1-38c90aa14f15",
+        "uuid": "29ac601b-7371-45c5-9d91-d72679e8b1b6",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-151754",
@@ -327,7 +327,7 @@
         ]
       },
       {
-        "uuid": "18ac2907-245a-4f69-9178-d90cb9ae970d",
+        "uuid": "41a9e913-2c0b-46f3-a9f1-eff88333ad71",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-154269",
@@ -343,7 +343,7 @@
         ]
       },
       {
-        "uuid": "30b0cbe9-5f93-4bcb-b35d-1db26858f5e8",
+        "uuid": "237e7f01-6a97-4043-91df-6cb33e028984",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-133146",
@@ -359,7 +359,7 @@
         ]
       },
       {
-        "uuid": "98bbce3e-3094-4614-80d0-002d93e5812f",
+        "uuid": "4d8a6cde-d6ce-4807-b718-c8913ca040c9",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2022-32793",
@@ -375,7 +375,7 @@
         ]
       },
       {
-        "uuid": "754365b5-d63b-4618-926e-fee3a3c88eed",
+        "uuid": "2cc06dbc-dc70-4863-967c-08b1dbfb3500",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2022-26771",
@@ -391,7 +391,7 @@
         ]
       },
       {
-        "uuid": "53c2172f-01a7-4ede-bd0e-72b48cbaad36",
+        "uuid": "c6164370-335e-409d-a40a-ca1e1639bc44",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2024-3157",
@@ -407,7 +407,7 @@
         ]
       },
       {
-        "uuid": "87f5b7c2-add2-4392-8782-a7e3a70baec4",
+        "uuid": "9d775f33-f13a-4c2d-b625-0559db72a043",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-120017",
@@ -423,7 +423,7 @@
         ]
       },
       {
-        "uuid": "02ef0a86-df09-4ff4-a347-b793f6db9619",
+        "uuid": "4647baf9-8aa0-4fe3-a0ff-db968498ed34",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2025-29927",
@@ -439,7 +439,7 @@
         ]
       },
       {
-        "uuid": "fcd806db-aa77-4bdb-a4ff-be2430140252",
+        "uuid": "a5dffa9b-7a9b-4a60-9cce-295b81cada78",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-86934",
@@ -455,7 +455,7 @@
         ]
       },
       {
-        "uuid": "a0956416-1146-4203-8bbf-962ead4f1428",
+        "uuid": "2c31dfa6-8f68-4d6a-9218-fa0140954e6f",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-58072",
@@ -471,7 +471,7 @@
         ]
       },
       {
-        "uuid": "48e44708-7dff-43ef-8d9c-a4227cd64efa",
+        "uuid": "9ff852e7-9531-40cd-ae69-2d852525c301",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-58073",
@@ -487,7 +487,7 @@
         ]
       },
       {
-        "uuid": "0e985fbb-717f-4a0e-96dd-7cbb86f39047",
+        "uuid": "5654d01a-7a9c-4121-a6ef-2ca8ef57c19a",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-41225",
@@ -503,7 +503,7 @@
         ]
       },
       {
-        "uuid": "c9a1fd37-beeb-41a3-8b1b-479292a82488",
+        "uuid": "6d9e30c2-108c-4c21-a143-c59f2aa3606e",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2025-54249",
@@ -519,7 +519,7 @@
         ]
       },
       {
-        "uuid": "b8515dfb-17cc-433b-91ed-78a40e78e253",
+        "uuid": "7e6aa3d4-967e-40b9-9618-e426dc91ce70",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2025-4576",
@@ -535,7 +535,7 @@
         ]
       },
       {
-        "uuid": "34f252aa-1bcc-4931-a5a6-afe11888fdc2",
+        "uuid": "13c154e6-c84c-4a3e-91b0-6a8f34694c6a",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2025-4123",
@@ -551,7 +551,7 @@
         ]
       },
       {
-        "uuid": "d2a8a4f3-8b87-4986-8784-89cf663e050c",
+        "uuid": "5737fc6f-2246-4cea-b2db-92cd139bcec0",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2025-4388",
@@ -567,7 +567,7 @@
         ]
       },
       {
-        "uuid": "b0e906d6-9fa2-4365-ac01-5365823f0a9f",
+        "uuid": "d2348cf1-947e-4abc-bc9d-01f703972ba8",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2025-46337",
@@ -583,7 +583,7 @@
         ]
       },
       {
-        "uuid": "d65e3167-2003-4b7a-81f5-3b7c6d3a8d1b",
+        "uuid": "999d3a84-026d-48ea-ae61-88cc1855d7a9",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2024-38474",
@@ -599,7 +599,7 @@
         ]
       },
       {
-        "uuid": "c09819b0-f577-462f-8636-c3e5e08dc148",
+        "uuid": "39c7a01a-f115-42c3-876b-a6aeee4b87d6",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2024-25608",
@@ -615,7 +615,7 @@
         ]
       },
       {
-        "uuid": "c7bd9b0a-0a97-4832-ba70-d418fdbcbb55",
+        "uuid": "aeff41d0-147d-41f0-9290-1dcaa1457bff",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2024-37152",
@@ -631,7 +631,7 @@
         ]
       },
       {
-        "uuid": "ff63511e-f3c6-4ef5-8583-e2305ddba71a",
+        "uuid": "fe202c9c-378f-4bc7-9fd3-f5702fd25588",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2023-45648",
@@ -647,7 +647,7 @@
         ]
       },
       {
-        "uuid": "7dc96d18-66e4-4cff-89da-157d816ef301",
+        "uuid": "4328fca9-ea11-4930-8d77-4ff25b83defc",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2022-0342",
@@ -663,7 +663,7 @@
         ]
       },
       {
-        "uuid": "0589ee24-83fb-411c-ba64-90a6d6795f68",
+        "uuid": "2aac7462-e60b-451d-86bc-a5daff7b697a",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-142383",
@@ -679,7 +679,7 @@
         ]
       },
       {
-        "uuid": "b1435dbf-e55a-4bcd-bf7a-c7679dd0af5f",
+        "uuid": "52f80d22-a109-4f30-9230-2e2612197345",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-131524",
@@ -695,7 +695,7 @@
         ]
       },
       {
-        "uuid": "67009a9d-d029-4658-8714-6c7b6f599f53",
+        "uuid": "453f6b41-adf2-42d3-a3ae-bbe0b292c8cc",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-145705",
@@ -711,7 +711,7 @@
         ]
       },
       {
-        "uuid": "f332ce4e-b6f0-41ab-9d31-18d758f68195",
+        "uuid": "79cf96ad-dea3-45b3-af03-33c81cea7e70",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-142119",
@@ -727,7 +727,7 @@
         ]
       },
       {
-        "uuid": "6763cc52-de32-4eab-967f-8c92fd2a776d",
+        "uuid": "7e68d83d-6218-4871-923c-5e5e67132599",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-123903",
@@ -743,7 +743,7 @@
         ]
       },
       {
-        "uuid": "6b2b8bfd-da38-408a-a6a0-8dbe7cf7aa14",
+        "uuid": "ba3bfb18-1940-4b8c-9f24-f32e961de603",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-140097",
@@ -759,7 +759,7 @@
         ]
       },
       {
-        "uuid": "37e8e836-59ee-48d2-8ef9-80dab1b8a79b",
+        "uuid": "4fd8b44c-7639-4953-88fe-a19862cbb3f3",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-136858",
@@ -775,7 +775,7 @@
         ]
       },
       {
-        "uuid": "609516a0-7ef6-42a8-b41f-5d208a69dc45",
+        "uuid": "c259e5da-726d-436e-ab5c-f4ee0d5949b6",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-147577",
@@ -791,7 +791,7 @@
         ]
       },
       {
-        "uuid": "c7e69116-617c-4f80-a424-366a9848bfb0",
+        "uuid": "0c0c1cb4-3c23-43bb-8075-b46b3bbf31e5",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-0342",
@@ -807,7 +807,7 @@
         ]
       },
       {
-        "uuid": "05b54038-78a3-41fe-b55b-c3fa871dc331",
+        "uuid": "ea71a62d-bca5-4d67-8712-bd2540bcc07a",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-105519",
@@ -823,7 +823,7 @@
         ]
       },
       {
-        "uuid": "5c973c59-9ffd-4823-b01c-2f5ea8ecfbc4",
+        "uuid": "28a960c0-ab71-45d4-a4de-0f9ffa43a48e",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-23871",
@@ -839,7 +839,7 @@
         ]
       },
       {
-        "uuid": "9b14ccd6-3ceb-4378-917b-0e899c10620a",
+        "uuid": "fd7ff0b0-fc19-432d-a3dc-3fec9beb8530",
         "category": "Vulnerability",
         "type": "vulnerability",
         "value": "CVE-2026-52910",

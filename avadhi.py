@@ -52,23 +52,65 @@ def parse_date(value):
     return dt.date.fromisoformat(str(value)[:10])
 
 
-def entries(doc):
-    """Every catalog entry, with the window it was granted."""
-    out = []
-    for v in doc.get("vulnerabilities", []):
-        added = parse_date(v["dateAdded"])
-        due = parse_date(v["dueDate"])
-        out.append({
-            "cve": v["cveID"],
-            "vendor": v.get("vendorProject", ""),
-            "product": v.get("product", ""),
+def iso_day(value):
+    """A date field, or ValueError naming what is wrong with it."""
+    # one message for every way a date can be wrong, and the same words the
+    # browser engine uses: the two engines have to refuse the same entries for
+    # the same stated reason, not merely refuse the same number of them
+    if not isinstance(value, str):
+        raise ValueError("date field is not an ISO date")
+    text = value[:10]
+    if len(text) != 10 or text[4] != "-" or text[7] != "-":
+        raise ValueError("date field is not an ISO date")
+    return dt.date.fromisoformat(text)
+
+
+def classify(doc):
+    """Every entry in the document, split into the ones this tool can measure and
+    the ones it cannot, each with the reason it was refused.
+
+    The invariant this exists to hold: seen == accepted + rejected, always. A
+    catalog with one broken entry used to abort the whole run, which is worse
+    than dropping it, and dropping it quietly is worse still - a count that says
+    "1867 entries" has to mean 1867 entries were looked at.
+    """
+    vulns = doc.get("vulnerabilities") if isinstance(doc, dict) else None
+    if not isinstance(vulns, list):
+        raise ValueError("catalog has no vulnerabilities list")
+    rows, rejected, seen_cves = [], [], {}
+    for index, v in enumerate(vulns):
+        cve = v.get("cveID") if isinstance(v, dict) else None
+        try:
+            if not isinstance(v, dict):
+                raise ValueError("entry is not an object")
+            if not isinstance(cve, str) or not cve.strip():
+                raise ValueError("missing cveID")
+            added = iso_day(v.get("dateAdded"))
+            due = iso_day(v.get("dueDate"))
+            if due < added:
+                raise ValueError("due date is before the date added")
+            if cve in seen_cves:
+                raise ValueError("duplicate cveID")
+        except ValueError as exc:
+            rejected.append({"index": index, "cve": cve if isinstance(cve, str) else None, "reason": str(exc)})
+            continue
+        seen_cves[cve] = True
+        rows.append({
+            "cve": cve,
+            "vendor": v.get("vendorProject", "") if isinstance(v.get("vendorProject"), str) else "",
+            "product": v.get("product", "") if isinstance(v.get("product"), str) else "",
             "added": added,
             "due": due,
             "window_days": (due - added).days,
             "ransomware": v.get("knownRansomwareCampaignUse") == "Known",
-            "cwes": v.get("cwes") or [],
+            "cwes": v.get("cwes") if isinstance(v.get("cwes"), list) else [],
         })
-    return out
+    return rows, rejected
+
+
+def entries(doc):
+    """Every catalog entry this tool can measure, with the window it was granted."""
+    return classify(doc)[0]
 
 
 def median(values):
@@ -259,8 +301,11 @@ def deadline_status(rows, as_of):
 
 def build_report(path, as_of=None):
     doc = load_snapshot(path)
-    rows = entries(doc)
+    rows, rejected = classify(doc)
     as_of = as_of or dt.date.today()
+    by_reason = {}
+    for r in rejected:
+        by_reason[r["reason"]] = by_reason.get(r["reason"], 0) + 1
     report = {
         "tool": {"name": "avadhi", "version": VERSION},
         "catalog": {
@@ -268,6 +313,9 @@ def build_report(path, as_of=None):
             "released": doc.get("dateReleased"),
             "count": doc.get("count"),
             "entries_read": len(rows),
+            "entries_seen": len(rows) + len(rejected),
+            "rejected": len(rejected),
+            "rejected_by_reason": by_reason,
         },
         "snapshot": {
             "file": os.path.basename(path),
@@ -293,7 +341,7 @@ def build_report(path, as_of=None):
         "years": {str(y): sum(1 for r in rows if r["added"].year == y) for y in sorted({r["added"].year for r in rows})},
     }
     report["engine"] = {
-        "sha256": engine_sha256(rows, doc, as_of),
+        "sha256": engine_sha256(rows, doc, as_of, len(rejected)),
         "as_of": as_of.isoformat(),
         "note": "sha256 of the canonical integer-only figures, so a second implementation can prove it computed the same numbers",
     }
@@ -301,7 +349,7 @@ def build_report(path, as_of=None):
     return report
 
 
-def engine_figures(rows, catalog, as_of=None):
+def engine_figures(rows, catalog, as_of=None, rejected=0):
     """The figures a second implementation has to reproduce.
 
     Integers only, on purpose: shares in millionths and medians in half-days, so
@@ -318,12 +366,14 @@ def engine_figures(rows, catalog, as_of=None):
     rw = ransomware_split(rows)
     vend = vendor_stats(rows)
     return {
-        "catalog": [catalog.get("catalogVersion") or catalog.get("version"), catalog.get("count"), len(rows)],
+        "catalog": [catalog.get("catalogVersion") or catalog.get("version"), catalog.get("count"), len(rows), rejected or 0],
         "window": {
             "distribution": [[b["days"], b["count"], round(b["count"] * 1000000 / total)] for b in dist],
             "median_x2": int(round((med or 0) * 2)),
-            "min": min((r["window_days"] for r in rows), default=None),
-            "max": max((r["window_days"] for r in rows), default=None),
+            # zero rather than null when there is nothing to measure: the browser
+            # engine has no null, and the two have to agree on the hash
+            "min": min((r["window_days"] for r in rows), default=0),
+            "max": max((r["window_days"] for r in rows), default=0),
         },
         "regimes": [[r["days"], r["from_month"], r["to_month"], r["months"], r["entries"]] for r in runs],
         "changes": [[c["month"], c["from_days"], c["to_days"], c["entries"]] for c in changes],
@@ -349,8 +399,8 @@ def engine_figures(rows, catalog, as_of=None):
     }
 
 
-def engine_sha256(rows, catalog, as_of=None):
-    canon = json.dumps(engine_figures(rows, catalog, as_of), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+def engine_sha256(rows, catalog, as_of=None, rejected=0):
+    canon = json.dumps(engine_figures(rows, catalog, as_of, rejected), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 
