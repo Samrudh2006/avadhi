@@ -409,3 +409,15 @@ table.mini td:last-child, table.mini th:last-child { padding-left: 8px; }
   .chips { grid-template-columns: 1fr 1fr; }
   .chip-days { font-size: 15px; }
 }
+
+/* provenance strip: build, data hash, whether they agree */
+.provenance {
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+  margin: 34px 0 0; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
+  font-family: var(--mono); font-size: 11.5px; color: var(--muted-2);
+}
+.provenance code { color: var(--muted); }
+.provenance-bad { border-color: var(--severe); color: var(--severe); }
+.provenance-bad code { color: var(--severe); }
+@media (max-width: 780px) { .provenance { font-size: 10.5px; gap: 4px 12px; } }

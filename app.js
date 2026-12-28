@@ -14,11 +14,46 @@
     return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + esc(label) + "</div></div>";
   }
 
-  function getJSON(path) {
-    return fetch(path, { cache: "no-store" }).then(function (r) {
-      if (!r.ok) throw new Error(path + " " + r.status);
-      return r.json();
+  // The bytes this page was built against. Fetching through a query string made
+  // from the expected hash means a fresh app.js always asks the CDN for a
+  // different object, and the hash check proves the object it got is the one
+  // that belongs to this build. On 2026-12-28 the edge served the previous
+  // deploy's results for about a minute while the page was already new.
+  var BUILD = "114f91e";
+  var DATA_SHA256 = "c0f5980158310cb35bf81ed3b7b574ed94712f5416222fdbe49156f3b4791444";
+  var MISP_SHA256 = "f146e1f37e83d2cd6686dcda1271fa5599cdf0502600c8a078f9885be9948d83";
+
+  function sha256Hex(text) {
+    var bytes = new TextEncoder().encode(text);
+    return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
     });
+  }
+
+  function getVerified(path, expected) {
+    return fetch(path + "?v=" + expected.slice(0, 12), { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error(path + " " + r.status);
+      return r.text();
+    }).then(function (body) {
+      return sha256Hex(body).then(function (actual) {
+        return { body: JSON.parse(body), actual: actual, expected: expected, ok: actual === expected };
+      });
+    });
+  }
+
+  function renderProvenance(data, misp) {
+    var el = document.getElementById("provenance");
+    if (!el) { return; }
+    var ok = data.ok && misp.ok;
+    el.className = "provenance" + (ok ? "" : " provenance-bad");
+    el.innerHTML =
+      "<span>build <code>" + esc(BUILD) + "</code></span>" +
+      "<span>data <code>" + esc(data.actual.slice(0, 16)) + "…</code> " +
+      (data.ok ? "matches this build" : "does NOT match this build, the edge is serving older data") + "</span>" +
+      "<span>misp <code>" + esc(misp.actual.slice(0, 16)) + "…</code> " + (misp.ok ? "matches" : "does NOT match") + "</span>" +
+      "<span>report <code>" + esc(String(data.body.report_sha256 || "").slice(0, 16)) + "…</code></span>";
   }
 
   function renderStats(m) {
@@ -162,8 +197,12 @@
       rows;
   }
 
-  getJSON("results/measurement.json")
-    .then(function (m) {
+  var loaded = {};
+
+  getVerified("results/measurement.json", DATA_SHA256)
+    .then(function (data) {
+      var m = data.body;
+      loaded.data = data;
       renderStats(m);
       renderRegimeStrip(m);
       renderMechanisms(m);
@@ -171,9 +210,13 @@
       renderRegimes(m);
       renderVendors(m);
       renderRansomware(m);
-      return getJSON("results/misp.json");
+      return getVerified("results/misp.json", MISP_SHA256);
     })
-    .then(renderMisp)
+    .then(function (misp) {
+      loaded.misp = misp;
+      renderMisp(misp.body);
+      renderProvenance(loaded.data, misp);
+    })
     .catch(function (err) {
       document.getElementById("stats").innerHTML =
         '<div class="stat"><div class="n">!</div><div class="l">could not load results: ' + esc(err.message) + "</div></div>";
