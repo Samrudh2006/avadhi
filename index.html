@@ -88,6 +88,32 @@
     </div>
   </section>
 
+  <section id="own-catalog">
+    <h2>Use your own catalog</h2>
+    <p class="sub">
+      Drop a KEV-format JSON file here, or paste one, and the same engine runs on it in your browser. Nothing is
+      uploaded: the file is read with the FileReader API and never leaves this page.
+    </p>
+    <div class="panel" style="padding:14px 16px">
+      <div class="drop" id="drop">
+        <input type="file" id="file" accept=".json,application/json" />
+        <p class="drop-note">or paste the file's contents:</p>
+        <textarea id="paste" rows="4" spellcheck="false" placeholder='{"catalogVersion": "...", "vulnerabilities": [{"cveID": "...", "vendorProject": "...", "dateAdded": "2026-01-05", "dueDate": "2026-01-26"}, ...]}'></textarea>
+        <div class="row">
+          <button class="btn" id="compute">compute</button>
+          <button class="btn btn-quiet" id="use-extract">load the 2026-only extract instead</button>
+        </div>
+      </div>
+      <div id="own-result" style="margin-top:14px"></div>
+      <p class="mech-note">
+        The CISA feed itself cannot be fetched from a browser: it is served without an
+        <code>Access-Control-Allow-Origin</code> header, so a page that tried would fail silently for you. Download it
+        yourself with <code>curl -O https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json</code>
+        and drop the file here, or use the extract above.
+      </p>
+    </div>
+  </section>
+
   <section>
     <h2>Measured</h2>
     <p class="sub">

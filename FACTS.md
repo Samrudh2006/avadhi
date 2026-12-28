@@ -173,6 +173,19 @@ python3 data/make-extract.py
 python3 avadhi.py report --snapshot data/kev-2026-only.json
 ```
 
+## Your own catalog
+
+The page takes a KEV-format JSON file by drop or paste and computes the same figures
+from it in the browser. Nothing is uploaded: the file is read with `FileReader` and
+never leaves the page. The CISA feed cannot be fetched by a browser at all, because
+it is served without an `Access-Control-Allow-Origin` header; the page says so and
+gives the curl line instead of a button that would fail quietly.
+
+```
+curl -O https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+python3 avadhi.py report --snapshot known_exploited_vulnerabilities.json
+```
+
 ## Determinism and replay
 
 The report is built twice in `measure.py`; the two report hashes match. The report

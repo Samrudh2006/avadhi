@@ -131,6 +131,91 @@
       });
   }
 
+  function validateCatalog(doc) {
+    if (!doc || typeof doc !== "object") { return "that is not a JSON object"; }
+    if (!Array.isArray(doc.vulnerabilities)) { return "no vulnerabilities array, so it is not a KEV catalog"; }
+    var bad = doc.vulnerabilities.filter(function (v) {
+      return !v || !v.dateAdded || !v.dueDate || isNaN(Date.parse(String(v.dateAdded))) || isNaN(Date.parse(String(v.dueDate)));
+    });
+    if (bad.length === doc.vulnerabilities.length) { return "none of the entries has a usable dateAdded and dueDate"; }
+    return bad.length ? bad.length + " entries have no usable dates and were skipped" : null;
+  }
+
+  function renderOwn(doc, figures, warning) {
+    var el = document.getElementById("own-result");
+    var dist = figures.window.distribution.slice(0, 5).map(function (b) {
+      return b[0] + "d " + b[1] + " (" + (b[2] / 10000).toFixed(1) + "%)";
+    }).join(" · ");
+    var regimes = figures.regimes.map(function (r) {
+      return r[0] + " days " + r[1] + " to " + r[2];
+    }).join(" · ") || "no regime lasted two months in this file";
+    el.innerHTML =
+      "<p class='proof-verdict proof-ok'>computed from your file: " + figures.catalog[2] + " entries" +
+      (doc.catalogVersion ? ", catalog " + esc(String(doc.catalogVersion)) : "") + "</p>" +
+      "<p class='proof-line'><span class='proof-label'>median</span><code>" + (figures.window.median_x2 / 2) + " days</code></p>" +
+      "<p class='proof-line'><span class='proof-label'>windows</span><code>" + esc(dist) + "</code></p>" +
+      "<p class='proof-line'><span class='proof-label'>regimes</span><code>" + esc(regimes) + "</code></p>" +
+      "<p class='proof-line'><span class='proof-label'>since 2026-06</span><code>" + figures.since.entries + " entries, " +
+      figures.since.three_day + " at 3 days</code></p>" +
+      "<p class='proof-line'><span class='proof-label'>fingerprint</span><code>" + esc(figures.__hash || "") + "</code></p>" +
+      (warning ? "<p class='mech-note'>" + esc(warning) + "</p>" : "") +
+      "<p class='mech-note'>Computed in this page. Your file was not uploaded anywhere.</p>";
+  }
+
+  function computeOwn(text, label) {
+    var el = document.getElementById("own-result");
+    var doc;
+    try {
+      doc = JSON.parse(text);
+    } catch (err) {
+      el.innerHTML = "<p class='proof-bad'>that is not valid JSON: " + esc(err.message) + "</p>";
+      return Promise.resolve();
+    }
+    var warning = validateCatalog(doc);
+    if (warning && warning.indexOf("none of the entries") === 0) {
+      el.innerHTML = "<p class='proof-bad'>" + esc(warning) + "</p>";
+      return Promise.resolve();
+    }
+    if (warning && warning.indexOf("no vulnerabilities") === 0) {
+      el.innerHTML = "<p class='proof-bad'>" + esc(warning) + "</p>";
+      return Promise.resolve();
+    }
+    var today = new Date().toISOString().slice(0, 10);
+    var figures = engineFigures(doc, today);
+    return sha256Hex(canonical(figures)).then(function (hash) {
+      figures.__hash = hash;
+      renderOwn(doc, figures, warning);
+    });
+  }
+
+  function wireOwnCatalog() {
+    var file = document.getElementById("file");
+    var paste = document.getElementById("paste");
+    var btn = document.getElementById("compute");
+    var extract = document.getElementById("use-extract");
+    if (!file || !btn) { return; }
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      if (!f) { return; }
+      var reader = new FileReader();
+      reader.onload = function () { computeOwn(String(reader.result), f.name); };
+      reader.readAsText(f);
+    });
+    btn.addEventListener("click", function () {
+      if (!paste.value.trim()) {
+        document.getElementById("own-result").innerHTML =
+          "<p class='proof-bad'>nothing to compute: drop a file or paste its contents first</p>";
+        return;
+      }
+      computeOwn(paste.value, "pasted");
+    });
+    extract.addEventListener("click", function () {
+      fetch("data/kev-2026-only.json?v=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.text(); })
+        .then(function (t) { return computeOwn(t, "extract"); });
+    });
+  }
+
   function renderStats(m) {
     var changes = m.policy_changes.length;
     var rw = m.ransomware;
@@ -297,6 +382,7 @@
         renderProofA(m, null, engine.browserHash, engine.figures);
         engine.figures.__hash = engine.browserHash;
         engine.figures.__asOf = m.engine.as_of;
+        wireOwnCatalog();
         var btn = document.getElementById("run-extract");
         if (btn) {
           btn.addEventListener("click", function () { runExtract(engine.figures, null); });

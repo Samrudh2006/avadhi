@@ -119,6 +119,13 @@ the catalog does not record when exploitation started. A short window here means
 CISA gave little time from the day it acted, which is not the same as the exposure
 having been short.
 
+## Your own catalog
+
+The page accepts a KEV-format JSON file by drop or paste and runs the engine on it in
+the browser, with no upload. A browser cannot fetch the CISA feed directly (the feed
+carries no CORS header), so the page says that plainly and points at the file route
+rather than offering a button that fails quietly.
+
 ## Interop
 
 The report exports to a MISP event: one `text` attribute per top window length and
