@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>avadhi workspace - run the KEV window engine on your own catalog</title>
+<meta name="description" content="Drop a KEV-format JSON catalog, run the engine, and keep every result you produce on screen. Nothing is uploaded.">
+<link rel="stylesheet" href="workspace.css?v=1e836b93">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7f4ee'/%3E%3Ccircle cx='16' cy='17' r='9' stroke='%23c98a00' stroke-width='2.4' fill='none'/%3E%3Cpath d='M16 11 v6 l4 3' stroke='%23c98a00' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./">avadhi</a>
+  <span class="bar-note">workspace</span>
+  <nav class="bar-nav">
+    <a href="./">the page</a>
+    <a href="FACTS.md">facts</a>
+    <a href="https://github.com/Samrudh2006/avadhi">repo</a>
+  </nav>
+</header>
+
+<main class="shell">
+
+  <section class="panel controls">
+    <h1>Run the window engine</h1>
+    <p class="lede">
+      Give it a KEV-format catalog and it returns the patch windows: due date minus the day each entry was added.
+      Nothing is uploaded, nothing is stored on a server, and the engine is the same code the page uses.
+    </p>
+
+    <div class="field">
+      <label class="label" for="file">1. choose a catalog</label>
+      <input type="file" id="file" accept=".json,application/json">
+      <div class="presets">
+        <button class="chip" id="preset-pinned" type="button">pinned catalog · 1867 entries</button>
+        <button class="chip" id="preset-extract" type="button">2026 extract · 383 entries</button>
+      </div>
+      <details class="paste-box">
+        <summary>or paste a catalog</summary>
+        <textarea id="paste" rows="6" spellcheck="false" placeholder='{"catalogVersion": "...", "vulnerabilities": [{"cveID": "...", "vendorProject": "...", "dateAdded": "2026-01-05", "dueDate": "2026-01-26"}]}'></textarea>
+        <button class="chip" id="use-paste" type="button">use what is pasted</button>
+      </details>
+      <p class="status" id="status">no catalog loaded yet</p>
+    </div>
+
+    <div class="field">
+      <label class="label">2. run it</label>
+      <button class="run" id="run" type="button" disabled>run the engine</button>
+      <p class="hint">The CISA feed cannot be fetched by a browser (no CORS header), so bring the file.</p>
+    </div>
+  </section>
+
+  <section class="panel result" id="result-panel">
+    <div class="result-head">
+      <h2>Result</h2>
+      <span class="result-meta" id="result-meta">waiting for a run</span>
+    </div>
+    <div id="result">
+      <p class="empty">
+        Load a catalog on the left and run it. The result stays here while you change the input, and every run you
+        make is kept in the strip below so you can put two of them next to each other.
+      </p>
+    </div>
+  </section>
+
+  <section class="panel history">
+    <div class="result-head">
+      <h2>Your runs</h2>
+      <button class="chip" id="clear" type="button">clear</button>
+    </div>
+    <div id="history"><p class="empty">Nothing yet. The first run appears here with its numbers and its fingerprint.</p></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>
+    avadhi is MIT licensed. The engine here is <code>engine.js</code>, the same file that computes the figures on
+    <a href="./">the page</a>, and the Python that wrote the published numbers is <code>avadhi.py</code>.
+    Nothing typed or dropped here leaves your browser.
+  </p>
+</footer>
+
+<script src="engine.js?v=83d942b1"></script>
+<script src="workspace.js?v=3effd2f9"></script>
+</body>
+</html>

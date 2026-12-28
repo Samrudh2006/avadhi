@@ -19,8 +19,8 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(HERE, "index.html")
-ASSETS = ["style.css", "engine.js", "app.js"]
+PAGES = ["index.html", "workspace.html"]
+ASSETS = ["style.css", "workspace.css", "engine.js", "app.js", "workspace.js"]
 
 
 def digest(name):
@@ -32,28 +32,32 @@ def rewrite(html):
     out = html
     for name in ASSETS:
         v = digest(name)
-        out = re.sub(r'(["\'])' + re.escape(name) + r'(\?v=[0-9a-f]+)?(["\'])',
+        out = re.sub(r'(["\'])' + re.escape(name) + r'(\?v=[^"\']*)?(["\'])',
                      lambda m: f"{m.group(1)}{name}?v={v}{m.group(3)}", out)
     return out
 
 
 def main():
     check = "--check" in sys.argv
-    with open(INDEX, encoding="utf-8") as fh:
-        html = fh.read()
-    stamped = rewrite(html)
+    stale = []
+    for page in PAGES:
+        path = os.path.join(HERE, page)
+        with open(path, encoding="utf-8") as fh:
+            html = fh.read()
+        stamped = rewrite(html)
+        if html == stamped:
+            continue
+        if check:
+            stale.append(page)
+        else:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(stamped)
+            print(f"stamped {page}")
     if check:
-        if html != stamped:
-            print("index.html does not carry the current asset hashes; run python3 tools/stamp.py", file=sys.stderr)
+        if stale:
+            print("out of date: " + ", ".join(stale) + "; run python3 tools/stamp.py", file=sys.stderr)
             return 1
         print("asset stamps are current")
-        return 0
-    if html != stamped:
-        with open(INDEX, "w", encoding="utf-8") as fh:
-            fh.write(stamped)
-        print("stamped " + ", ".join(f"{n}?v={digest(n)}" for n in ASSETS))
-    else:
-        print("already stamped")
     return 0
 
 
