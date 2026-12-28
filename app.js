@@ -414,10 +414,12 @@
       "<th class='num'>Refused</th><th class='num'>Accounted</th><th class='num'>Both engines</th></tr>" + rows;
     var note = document.getElementById("hostile-note");
     if (note) {
-      var accounted = h.cases.filter(function (c) { return c.accounted === true; }).length;
+      var withList = h.cases.filter(function (c) { return c.entries_in_file !== null; });
+      var accounted = withList.filter(function (c) { return c.accounted === true; }).length;
       var agree = h.cases.filter(function (c) { return c.engines_agree === true; }).length;
-      note.innerHTML = accounted + " of " + h.cases.length + " cases account for every entry, and the two engines " +
-        "produce the same counts in " + agree + " of " + h.cases.length + ". " + esc(h.method);
+      note.innerHTML = "Every entry is accounted for in " + accounted + " of " + withList.length +
+        " catalogs that have a list; the one document with no list at all is refused outright by both engines. " +
+        "The two engines produce the same counts in " + agree + " of " + h.cases.length + " cases. " + esc(h.method);
     }
   }
 
