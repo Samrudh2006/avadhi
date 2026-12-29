@@ -1,0 +1,25 @@
+{
+  "files": {
+    "FACTS.md": "e0ce6d0cc7a477c2e344b5df818efb17ba5be72ccb939b13fd5d5233ee739671",
+    "README.md": "5fccd4b32736fc88198aa0398b46a9c2dc8fae6170b169f3572216e9cbc75ca1",
+    "app.js": "406327115797efaac7e7796937e7de70cc27f95309a0b2df1bcc77251f71c600",
+    "data/kev-2026-only.json": "3de108a8d7b97d67aaae9d2937d4a1341a8385b0624152dbccda7b2d66f3d769",
+    "data/kev-2026.12.23.json": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
+    "engine.js": "bddc113a8561b9671ce7c2220f86defe79d97d1ef0daca32ae74ac0c16d2ce04",
+    "index.html": "c40af36f5925a6bcc72001be295e182571e7a5b639a7cf1c99ace03a05dc4d44",
+    "results/bench.json": "ebb93bfe6d2ef2883364e5e75b7d5c7acabf31aee19e14efb4209dbd07e6fa47",
+    "results/hostile.json": "57bff9e44e9cf684176e3701bfdc305c96d702b5c577d326bf78ebf7e7c9c527",
+    "results/measurement.json": "dc1c5247c76eec48506c516236abbc7c21269fc3c9289a0073347f2f1bdbf5a3",
+    "results/misp-event.json": "fc4a5fe541a8fbf2f2d87ae41571d02acde4e4c99c795c3176bae5d0352bb8b0",
+    "results/misp.json": "f146e1f37e83d2cd6686dcda1271fa5599cdf0502600c8a078f9885be9948d83",
+    "style.css": "140ffa62687006bb25db594564d328583b0be092b3a9c8d362777a2b7e364229",
+    "workspace.css": "1e836b934797d63e6b566d7f25c4fe03ac216a0724224dff6381e506030e606d",
+    "workspace.html": "2814f6a913d479403a1f9b0bebba05d87d07cd1035649fc404969658d3365122",
+    "workspace.js": "9bd6204209eb98095881e15cf14787d13eeb282b82864d91395fb9d25e6789e4"
+  },
+  "generated": "2026-12-29T05:58:34Z",
+  "note": "The files listed here match commit <sha> byte for byte. build.json cannot name the commit that contains it, and the page's build meta tag is filled from this file at load, so those two are the only things outside the named commit.",
+  "sha": "b522373b76af4f3ca898dcc019a8fe0a80b549e2",
+  "short": "b522373",
+  "tree": "4dc4231b2ea81ebf7a844ab4d7cb87cd5f8fa98f"
+}
