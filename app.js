@@ -44,6 +44,28 @@
     });
   }
 
+  /* The build this page is: build.json at the site root, filled into the meta tag so
+   * a reader can check the page and the file against each other with one request. */
+  function renderBuild() {
+    return fetch("build.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) { throw new Error("build.json " + r.status); }
+      return r.json();
+    }).then(function (build) {
+      var meta = document.querySelector('meta[name="build"]');
+      if (meta) { meta.setAttribute("content", build.sha); }
+      var el = document.getElementById("build-line");
+      if (el) {
+        el.innerHTML = "build <code>" + esc(String(build.short || build.sha).slice(0, 7)) + "</code> generated " +
+          esc(String(build.generated || "")) + ", " + Object.keys(build.files || {}).length + " files hashed";
+      }
+      return build;
+    }).catch(function (err) {
+      var el = document.getElementById("build-line");
+      if (el) { el.textContent = "build.json did not load: " + err.message; }
+      return null;
+    });
+  }
+
   function renderProvenance(data, misp) {
     var el = document.getElementById("provenance");
     if (!el) { return; }
@@ -456,6 +478,7 @@
       loaded.misp = misp;
       renderMisp(misp.body);
       renderProvenance(loaded.data, misp);
+      renderBuild();
       return checkEngine(loaded.data.body).then(function (engine) {
         loaded.engine = engine;
         var m = loaded.data.body;
