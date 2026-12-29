@@ -139,9 +139,13 @@ form, so a float printing differently cannot make them disagree.
 
 Both hashes are printed on the page, pass or fail. The current pair:
 
+The two hashes are not typed here. The page prints them at load and
+`results/measurement.json` carries the value they must equal, so there is one copy of
+the number and it is the generated one:
+
 ```
-python  8c47c8da2789e9fee4cb5b8d63681033024326efe850e05df408310c0a394578
-browser 8c47c8da2789e9fee4cb5b8d63681033024326efe850e05df408310c0a394578
+python3 engine_check.py                 # prints both, and fails when they differ
+jq -r '.engine.sha256' results/measurement.json
 ```
 
 ```
@@ -166,7 +170,7 @@ side, so the numbers are demonstrably computed rather than stored:
 | entries | 1867 | 383 |
 | median window | 21 days | 3 days |
 | regimes | 4 | 3 |
-| fingerprint | 8c47c8da2789e9fe… | efbb3973ed0605da… |
+| fingerprint | from `.engine.sha256` | from the extract's own run |
 
 ```
 python3 data/make-extract.py
