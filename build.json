@@ -1,6 +1,6 @@
 {
   "files": {
-    "FACTS.md": "e0ce6d0cc7a477c2e344b5df818efb17ba5be72ccb939b13fd5d5233ee739671",
+    "FACTS.md": "77c8abcad8003c184bf56472409dd307cd50c8ceba115793aa0b30f9a24579ec",
     "README.md": "5fccd4b32736fc88198aa0398b46a9c2dc8fae6170b169f3572216e9cbc75ca1",
     "app.js": "406327115797efaac7e7796937e7de70cc27f95309a0b2df1bcc77251f71c600",
     "data/kev-2026-only.json": "3de108a8d7b97d67aaae9d2937d4a1341a8385b0624152dbccda7b2d66f3d769",
@@ -17,9 +17,9 @@
     "workspace.html": "2814f6a913d479403a1f9b0bebba05d87d07cd1035649fc404969658d3365122",
     "workspace.js": "9bd6204209eb98095881e15cf14787d13eeb282b82864d91395fb9d25e6789e4"
   },
-  "generated": "2026-12-29T05:58:34Z",
+  "generated": "2026-12-29T06:00:12Z",
   "note": "The files listed here match commit <sha> byte for byte. build.json cannot name the commit that contains it, and the page's build meta tag is filled from this file at load, so those two are the only things outside the named commit.",
-  "sha": "b522373b76af4f3ca898dcc019a8fe0a80b549e2",
-  "short": "b522373",
-  "tree": "4dc4231b2ea81ebf7a844ab4d7cb87cd5f8fa98f"
+  "sha": "84ca56feab20fad1e5bd3459fe58ac4b17697ee3",
+  "short": "84ca56f",
+  "tree": "9ee3180a3da2931cea1febc02699e65c95614d2f"
 }
