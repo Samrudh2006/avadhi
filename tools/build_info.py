@@ -96,6 +96,13 @@ def check():
     with open(OUT, encoding="utf-8") as fh:
         doc = json.load(fh)
     problems = []
+    if not have_commit(doc["sha"]):
+        if fetch_commit(doc["sha"]):
+            print("fetched commit %s, which this clone did not hold" % doc["sha"][:7])
+        else:
+            print("BUILD: commit %s is not in this clone and could not be fetched, so the blobs "
+                  "it names cannot be checked" % doc["sha"][:7], file=sys.stderr)
+            return 1
     for path, expected in sorted(doc["files"].items()):
         full = os.path.join(ROOT, path)
         if not os.path.exists(full):
